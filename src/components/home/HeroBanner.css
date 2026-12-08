@@ -1,0 +1,119 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, 86vh, 760px);
+  padding: 136px 0 220px;
+  overflow: hidden;
+  color: #ffffff;
+  background: #24352f;
+}
+
+.hero__nen,
+.hero__video,
+.hero__lop-phu {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ảnh: "A quiet cabin hidden in the forest" – Naz Colak, Unsplash (giấy phép miễn phí) */
+.hero__nen {
+  background: url("https://images.unsplash.com/photo-1785679768553-83310f57aa3f?w=1920&q=80&auto=format&fit=crop")
+    center 60% / cover;
+  animation: hero-phong-to 20s ease-in-out infinite alternate;
+}
+
+.hero__lop-phu {
+  background:
+    linear-gradient(90deg, rgba(14, 30, 24, 0.62) 0%, rgba(14, 30, 24, 0.25) 55%, rgba(14, 30, 24, 0.1) 100%),
+    linear-gradient(180deg, rgba(14, 30, 24, 0.45) 0%, rgba(14, 30, 24, 0) 30%);
+}
+
+.hero__noi-dung {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero__nhan {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: hien-dan 0.7s ease both;
+}
+
+.hero__tieu-de {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  animation: hien-dan 0.8s ease 0.15s both;
+}
+
+.hero__tieu-de em {
+  display: block;
+  font-style: italic;
+  color: var(--mau-nhan);
+}
+
+.hero__song {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 220px;
+}
+
+.hero__song-dai {
+  fill: #a8c690;
+}
+
+.hero__song-vom {
+  fill: var(--mau-nen);
+}
+
+@keyframes hero-phong-to {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__nen,
+  .hero__nhan,
+  .hero__tieu-de {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 440px;
+    padding: 112px 0 120px;
+  }
+
+  .hero__noi-dung {
+    padding: 0 16px;
+  }
+
+  .hero__song {
+    height: 110px;
+  }
+}

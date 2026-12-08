@@ -1,0 +1,47 @@
+.menu-di-dong__nut {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--mau-vien-dam);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--mau-chinh);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.menu-di-dong {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-di-dong__muc {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--mau-vien);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mau-chu);
+}
+
+.menu-di-dong__muc:hover {
+  color: var(--mau-chinh);
+}
+
+.menu-di-dong__khach {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .menu-di-dong__nut {
+    display: grid;
+  }
+}
+
+@media (max-width: 575px) {
+  .menu-di-dong__khach {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+  }
+}

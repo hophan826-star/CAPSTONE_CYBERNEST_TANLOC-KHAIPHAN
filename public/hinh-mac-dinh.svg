@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f2f2f2"/>
+  <path d="M200 92 120 156h20v62h44v-40h32v40h44v-62h20z" fill="#d6d6d6"/>
+  <text x="200" y="250" font-family="sans-serif" font-size="16" fill="#9a9a9a" text-anchor="middle">Chưa có hình ảnh</text>
+</svg>

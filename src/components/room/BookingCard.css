@@ -1,0 +1,189 @@
+.booking-card {
+  position: sticky;
+  top: 104px;
+  padding: 32px;
+  border: 1px solid var(--mau-vien);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: var(--do-bong);
+  scroll-margin-top: 104px;
+}
+
+.booking-card__dau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.booking-card__gia {
+  margin: 0;
+  font-size: 18px;
+}
+
+.booking-card__gia strong {
+  font-family: var(--font-tieu-de);
+  font-size: 32px;
+}
+
+.booking-card__danh-gia {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mau-chu);
+  text-decoration: underline;
+}
+
+.booking-card__danh-gia .anticon {
+  color: var(--mau-chinh);
+}
+
+.booking-card__khung {
+  border: 1px solid var(--mau-vien-dam);
+  border-radius: var(--bo-goc);
+}
+
+.booking-card__nhan-ngay {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 18px 20px 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.booking-card__chon-ngay {
+  width: 100%;
+  padding: 4px 20px 16px;
+}
+
+.booking-card__khach {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  border-top: 1px solid var(--mau-vien-dam);
+}
+
+.booking-card__nhan {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.booking-card__phu {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--mau-chu-phu);
+}
+
+.booking-card__dem-khach {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.booking-card__dem-khach span {
+  min-width: 20px;
+  text-align: center;
+}
+
+.booking-card__nut {
+  width: 100%;
+  height: 58px;
+  margin-top: 24px;
+  border-radius: 14px;
+  font-size: 18px;
+}
+
+.booking-card__ghi-chu {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--mau-chu-phu);
+}
+
+.booking-card__tinh-tien {
+  margin-top: 24px;
+  font-size: 16px;
+}
+
+.booking-card__tinh-tien div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.booking-card__tong {
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--mau-vien);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+  .booking-card {
+    position: static;
+  }
+}
+
+@media (max-width: 575px) {
+  .booking-card__nhan-ngay {
+    font-size: 12px;
+  }
+
+  .booking-card__phu {
+    white-space: nowrap;
+  }
+
+  .booking-card__lich .ant-picker-panels {
+    flex-direction: column;
+  }
+}
+
+/* Dấu tick vẽ dần: nét vòng tròn vẽ trước, nét tick vẽ sau.
+   stroke-dasharray bằng chiều dài nét, stroke-dashoffset giảm từ chiều dài về 0 thì nét hiện ra */
+.dau-tick {
+  width: 56px;
+  height: 56px;
+  margin-inline-end: 16px;
+  fill: none;
+  stroke: var(--mau-chinh);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dau-tick__vong {
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: ve-net 0.6s ease forwards;
+}
+
+.dau-tick__net {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: ve-net 0.4s ease 0.5s forwards;
+}
+
+@keyframes ve-net {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dau-tick__vong,
+  .dau-tick__net {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}

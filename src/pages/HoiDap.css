@@ -1,0 +1,46 @@
+.hoi-dap {
+  max-width: 800px;
+  padding-top: 40px;
+}
+
+.hoi-dap__tieu-de {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.hoi-dap__phu {
+  margin: 0 0 24px;
+  color: var(--mau-chu-phu);
+}
+
+.hoi-dap__lien-he {
+  margin-top: 40px;
+  padding: 24px;
+  text-align: center;
+  background: var(--mau-nen-phu);
+  border-radius: var(--bo-goc);
+}
+
+.hoi-dap__lien-he-tieu-de {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.hoi-dap__lien-he .hoi-dap__phu {
+  margin-bottom: 16px;
+}
+
+.hoi-dap__nut-lien-he {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hoi-dap__tra-loi {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--mau-chu-phu);
+}

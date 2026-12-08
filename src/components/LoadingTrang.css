@@ -1,0 +1,93 @@
+/* Màn hình chờ phủ kín trang, hiện 1.2s rồi mờ dần trong 0.2s cuối */
+.loading-trang {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--mau-nen);
+  animation: an-loading-trang 0.2s ease 1s forwards;
+}
+
+.loading-trang__vong {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+/* Mỗi chấm đặt ở tâm, đẩy lên 80px rồi xoay theo vị trí (30 độ một chấm) để nằm trên vòng */
+.loading-trang__cham {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: var(--mau-chinh);
+  rotate: calc(var(--vi-tri) * 30deg);
+  transform: translateY(-80px);
+  /* Chấm sau trễ hơn chấm trước 0.1s nên chỗ sáng chạy vòng theo chiều kim đồng hồ */
+  animation: cham-mo-dan 1.2s linear infinite;
+  animation-delay: calc(var(--vi-tri) * 0.1s - 1.2s);
+}
+
+.loading-trang__vien {
+  position: absolute;
+  inset: 32px;
+}
+
+.loading-trang__vien circle {
+  fill: none;
+  stroke: var(--mau-nhan-sang);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: center;
+}
+
+.loading-trang__vien-ngoai {
+  stroke-dasharray: 62 8.7;
+  animation: xoay 3s linear infinite;
+}
+
+.loading-trang__vien-trong {
+  stroke-dasharray: 50 26;
+  animation: xoay 1s linear infinite reverse;
+}
+
+.loading-trang__chu {
+  margin: 0;
+  font-family: var(--font-tieu-de);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mau-chu);
+}
+
+/* Chấm nhỏ dần và mờ dần; giữ translateY để chấm không rời khỏi vòng */
+@keyframes cham-mo-dan {
+  from {
+    opacity: 1;
+    transform: translateY(-80px) scale(1);
+  }
+
+  to {
+    opacity: 0.15;
+    transform: translateY(-80px) scale(0.45);
+  }
+}
+
+@keyframes xoay {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes an-loading-trang {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

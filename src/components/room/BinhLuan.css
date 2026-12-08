@@ -1,0 +1,68 @@
+.binh-luan {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 64px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.binh-luan__nguoi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.binh-luan__ten {
+  margin: 0;
+  font-weight: 600;
+}
+
+.binh-luan__ngay {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mau-chu-phu);
+}
+
+.binh-luan__sao {
+  font-size: 12px;
+}
+
+.binh-luan__noi-dung {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.binh-luan__thao-tac {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 0 -8px;
+}
+
+.form-binh-luan {
+  max-width: 720px;
+  margin-top: 32px;
+}
+
+.form-binh-luan--khach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--mau-nen-phu);
+  border-radius: var(--bo-goc);
+}
+
+@media (max-width: 767px) {
+  .binh-luan {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

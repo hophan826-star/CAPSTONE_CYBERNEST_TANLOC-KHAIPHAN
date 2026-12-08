@@ -1,0 +1,89 @@
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* Cùng ảnh với phần đầu trang chủ: "A quiet cabin hidden in the forest" – Naz Colak, Unsplash */
+.auth__hinh {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 56px;
+  background:
+    linear-gradient(180deg, rgba(14, 30, 24, 0.1) 30%, rgba(14, 30, 24, 0.75) 100%),
+    url("https://images.unsplash.com/photo-1785679768553-83310f57aa3f?w=1400&q=80&auto=format&fit=crop") center / cover;
+  color: #ffffff;
+}
+
+.auth__loi-chao .auth__nhan {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.auth__loi-chao h2 {
+  margin: 0 0 16px;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.auth__loi-chao h2 em {
+  display: block;
+  color: var(--mau-nhan);
+}
+
+.auth__loi-chao p {
+  margin: 0;
+  font-size: 17px;
+}
+
+.auth__noi-dung {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 48px;
+}
+
+.auth__form {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 32px 0;
+}
+
+.auth__tieu-de {
+  margin: 0 0 4px;
+  font-size: 36px;
+}
+
+.auth__mo-ta {
+  margin: 0 0 24px;
+  color: var(--mau-chu-phu);
+}
+
+.auth__chuyen-trang {
+  margin: 16px 0 0;
+  text-align: center;
+  color: var(--mau-chu-phu);
+}
+
+@media (max-width: 1023px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth__hinh {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .auth__noi-dung {
+    padding: 24px 16px;
+  }
+}

@@ -1,0 +1,40 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mau-chu);
+}
+
+.logo:hover {
+  color: var(--mau-chinh);
+}
+
+.logo__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--mau-chinh);
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.logo__chu {
+  font-family: var(--font-tieu-de);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 575px) {
+  .logo__icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .logo__chu {
+    font-size: 22px;
+  }
+}

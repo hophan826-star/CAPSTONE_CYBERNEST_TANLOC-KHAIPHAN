@@ -1,0 +1,127 @@
+.home-tim-kiem {
+  position: relative;
+  z-index: 2;
+  margin-top: -8px;
+  padding: 0 40px;
+  scroll-margin-top: 120px;
+  animation: hien-dan 0.8s ease 0.3s both;
+}
+
+@media (max-width: 767px) {
+  .home-tim-kiem {
+    padding: 0 16px;
+  }
+}
+
+.home-section {
+  padding-top: 56px;
+  scroll-margin-top: 96px;
+}
+
+.diem-den {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 24px;
+  /* Thẻ trượt vào từ ngoài mép nên phần thò ra phải bị cắt, nếu không trang sẽ cuộn ngang trên điện thoại */
+  overflow-x: clip;
+}
+
+.diem-den__item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--mau-vien);
+  border-radius: var(--bo-goc);
+  background: #ffffff;
+  color: var(--mau-chu);
+  transition:
+    box-shadow 0.2s,
+    scale 0.2s;
+}
+
+/* Dùng thuộc tính scale thay cho transform, vì animation hien-dan giữ transform nên sẽ đè mất hiệu ứng zoom */
+.diem-den__item:hover {
+  color: var(--mau-chu);
+  box-shadow: var(--do-bong);
+  scale: 1.04;
+}
+
+.diem-den__hinh {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.diem-den__ten {
+  margin: 0;
+  font-weight: 600;
+}
+
+.diem-den__tinh {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+}
+
+.loai-cho-o {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.loai-cho-o__item {
+  display: block;
+  color: var(--mau-chu);
+}
+
+.loai-cho-o__item:hover {
+  color: var(--mau-chinh);
+}
+
+.loai-cho-o__hinh {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: left center;
+  border-radius: var(--bo-goc);
+  transition: transform 0.3s;
+}
+
+.loai-cho-o__item:hover .loai-cho-o__hinh {
+  transform: scale(1.03);
+}
+
+.loai-cho-o__ten {
+  margin: 12px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .diem-den,
+  .loai-cho-o {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-tim-kiem {
+    animation: none;
+  }
+
+  .diem-den__item:hover {
+    scale: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .diem-den {
+    grid-template-columns: 1fr;
+  }
+
+  .loai-cho-o {
+    gap: 16px;
+  }
+}

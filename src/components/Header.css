@@ -1,0 +1,210 @@
+/* Nền, viền và bóng của header nằm ở ::before để thu nhỏ thanh khi cuộn mà không làm chiều cao
+   header trong luồng trang thay đổi (nếu đổi thì nội dung bên dưới bị giật lên) */
+.header {
+  --chieu-cao-header: 72px;
+  --chieu-cao-thu-nho: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--chieu-cao-header);
+  pointer-events: none;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  box-sizing: border-box;
+  height: var(--chieu-cao-header);
+  background: rgba(255, 254, 250, 0.92);
+  border-bottom: 1px solid var(--mau-vien);
+  backdrop-filter: blur(8px);
+  transition:
+    height 0.3s,
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.header--thu-nho::before {
+  height: var(--chieu-cao-thu-nho);
+  box-shadow: var(--do-bong-nhe);
+}
+
+/* Trang chủ: kéo phần dưới lên đúng bằng chiều cao header để header đè lên ảnh */
+.header--trang-chu {
+  margin-bottom: calc(-1 * var(--chieu-cao-header));
+}
+
+.header--trang-chu::before {
+  box-shadow: var(--do-bong-nhe);
+}
+
+.header--trong-suot::before {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.header__tien-do {
+  position: absolute;
+  top: calc(var(--chieu-cao-header) - 3px);
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--mau-chinh);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: top 0.3s;
+}
+
+.header--thu-nho .header__tien-do {
+  top: calc(var(--chieu-cao-thu-nho) - 3px);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--chieu-cao-header);
+  pointer-events: auto;
+  transition: height 0.3s;
+}
+
+.header--thu-nho .header__inner {
+  height: var(--chieu-cao-thu-nho);
+}
+
+.header__menu {
+  display: flex;
+  gap: 4px;
+}
+
+.header__menu-muc {
+  position: relative;
+  padding: 8px 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--mau-chu-phu);
+  transition: color 0.2s;
+}
+
+.header__menu-muc::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 2px;
+  left: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+
+.header__menu-muc:hover {
+  color: var(--mau-chinh);
+}
+
+.header__menu-muc:hover::after {
+  transform: scaleX(1);
+}
+
+.header__phai {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 5px 5px 14px;
+  border: 1px solid var(--mau-vien-dam);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--mau-chu);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+/* antd tự thêm lớp ant-dropdown-open khi menu đang mở, nên nút giữ màu xanh trong lúc mở menu */
+.header__account:hover,
+.header__account.ant-dropdown-open {
+  border-color: var(--mau-chinh);
+  background: var(--mau-chinh);
+  color: #ffffff;
+}
+
+.header--trong-suot .logo,
+.header--trong-suot .header__menu-muc,
+.header--trong-suot .nut-khach__dang-nhap {
+  color: #ffffff;
+}
+
+.header--trong-suot .logo:hover,
+.header--trong-suot .header__menu-muc:hover {
+  color: var(--mau-nhan-sang);
+}
+
+.header--trong-suot .nut-khach__dang-nhap {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.header--trong-suot .nut-khach__dang-nhap:hover {
+  border-color: var(--mau-chinh);
+  color: #ffffff;
+}
+
+.header--trong-suot .nut-khach__dang-ky {
+  border-color: var(--mau-nhan);
+  background: var(--mau-nhan);
+  color: var(--mau-chinh);
+}
+
+@media (max-width: 1199px) {
+  .header__menu {
+    gap: 0;
+  }
+
+  .header__menu-muc {
+    padding: 8px 9px;
+  }
+
+  .header__menu-muc::after {
+    right: 9px;
+    left: 9px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .header__menu {
+    display: none;
+  }
+
+  .header__account {
+    padding: 5px;
+  }
+
+  .header__account-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .header {
+    --chieu-cao-header: 64px;
+  }
+
+  .header__khach {
+    display: none;
+  }
+}

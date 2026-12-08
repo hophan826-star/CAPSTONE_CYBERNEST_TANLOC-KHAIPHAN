@@ -1,0 +1,40 @@
+.nut-khach {
+  display: flex;
+  gap: 8px;
+}
+
+.nut-khach__dang-nhap,
+.nut-khach__dang-ky {
+  padding: 10px 18px;
+  border: 1px solid var(--mau-vien-dam);
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    filter 0.2s;
+}
+
+.nut-khach__dang-nhap {
+  color: var(--mau-chinh);
+}
+
+.nut-khach__dang-nhap:hover {
+  border-color: var(--mau-chinh);
+  background: var(--mau-chinh);
+  color: #ffffff;
+}
+
+.nut-khach__dang-ky {
+  border-color: var(--mau-chinh);
+  background: var(--mau-chinh);
+  color: #ffffff;
+}
+
+.nut-khach__dang-ky:hover {
+  color: #ffffff;
+  filter: brightness(1.25);
+}

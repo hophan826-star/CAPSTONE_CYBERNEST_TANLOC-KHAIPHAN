@@ -1,0 +1,49 @@
+.info-user {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding-top: 40px;
+}
+
+.info-user__chao {
+  margin: 0 0 4px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.info-user__phu {
+  margin: 0 0 12px;
+  color: var(--mau-chu-phu);
+}
+
+.don-thue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  background: var(--mau-nen-phu);
+  border-radius: var(--bo-goc);
+}
+
+.don-thue__huy {
+  margin-left: auto;
+}
+
+@media (max-width: 1023px) {
+  .info-user {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 575px) {
+  .info-user {
+    padding-top: 24px;
+  }
+
+  .info-user__chao {
+    font-size: 24px;
+  }
+}

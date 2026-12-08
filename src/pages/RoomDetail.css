@@ -1,0 +1,97 @@
+.room-detail {
+  padding-top: 32px;
+}
+
+.room-detail__ten {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+
+.room-detail__phu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.room-detail__hanh-dong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.room-detail__sao {
+  color: var(--mau-chinh);
+}
+
+.room-detail__bo-cuc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 72px;
+  align-items: start;
+  margin-top: 40px;
+}
+
+.room-detail__danh-gia {
+  margin-top: 16px;
+  padding-top: 40px;
+  border-top: 1px solid var(--mau-vien);
+  scroll-margin-top: 96px;
+}
+
+.room-detail__muc {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.room-detail__cho-ten {
+  width: 50%;
+  height: 36px;
+  margin-bottom: 12px;
+}
+
+.room-detail__cho-phu {
+  width: 30%;
+  height: 16px;
+  margin-bottom: 20px;
+}
+
+.room-detail__cho-anh {
+  aspect-ratio: 3.5 / 1;
+  border-radius: 20px;
+}
+
+.room-detail__cho-noi-dung {
+  display: grid;
+  gap: 16px;
+}
+
+.room-detail__cho-dong {
+  height: 20px;
+}
+
+.room-detail__cho-the {
+  height: 320px;
+  border-radius: var(--bo-goc);
+}
+
+@media (max-width: 1023px) {
+  .room-detail__bo-cuc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 575px) {
+  .room-detail__ten {
+    font-size: 24px;
+  }
+
+  .room-detail__hanh-dong {
+    margin-left: 0;
+  }
+}

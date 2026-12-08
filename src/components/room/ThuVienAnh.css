@@ -1,0 +1,106 @@
+.thu-vien {
+  display: grid;
+  aspect-ratio: 2.4 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.thu-vien--trong {
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  aspect-ratio: 4 / 1;
+  background: var(--mau-nen-phu);
+  border: 1px dashed var(--mau-vien-dam);
+  color: var(--mau-chu-phu);
+}
+
+.thu-vien--trong .anticon {
+  font-size: 36px;
+}
+
+.thu-vien--ghep {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+  aspect-ratio: 3.5 / 1;
+}
+
+.thu-vien--ghep .thu-vien__o:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.thu-vien__o {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  background-color: var(--mau-nen-phu);
+  background-repeat: no-repeat;
+  cursor: zoom-in;
+}
+
+/* Lớp ảnh phóng to khi rê chuột. background: inherit lấy lại đúng phần ảnh ghép mà ô đang hiện (đặt qua style trong JSX),
+   còn ô cha có overflow: hidden nên phần phóng ra ngoài bị cắt, ảnh không tràn sang ô bên cạnh */
+.thu-vien__o::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transition: transform 0.5s ease;
+}
+
+/* Chỉ áp dụng cho thiết bị có chuột, tránh ảnh bị kẹt ở trạng thái phóng sau khi chạm trên điện thoại */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .thu-vien__o:hover::before {
+    transform: scale(1.08);
+  }
+}
+
+.thu-vien__o:focus-visible {
+  outline: 3px solid var(--mau-chinh);
+  outline-offset: -3px;
+}
+
+.thu-vien__anh-lon {
+  width: 100%;
+  aspect-ratio: 1.75 / 1;
+  border-radius: var(--bo-goc);
+  background-color: var(--mau-nen-phu);
+  background-repeat: no-repeat;
+}
+
+.thu-vien__dieu-khien {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 575px) {
+  .thu-vien {
+    border-radius: var(--bo-goc);
+  }
+
+  .thu-vien--trong {
+    aspect-ratio: 2 / 1;
+  }
+
+  .thu-vien--ghep {
+    grid-template-rows: auto auto;
+    gap: 6px;
+    aspect-ratio: auto;
+  }
+
+  .thu-vien--ghep .thu-vien__o {
+    aspect-ratio: 1.75 / 1;
+  }
+
+  .thu-vien--ghep .thu-vien__o:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}

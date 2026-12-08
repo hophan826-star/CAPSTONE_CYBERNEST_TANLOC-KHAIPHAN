@@ -1,0 +1,142 @@
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 14px 14px 12px;
+  color: var(--mau-chu);
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid var(--mau-vien);
+  border-radius: 20px;
+  box-shadow: 0 14px 36px rgba(32, 55, 48, 0.1);
+}
+
+.search-bar__o {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 2px 10px;
+  border-right: 1px solid var(--mau-vien);
+}
+
+.search-bar__o label {
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.search-bar__o--dia-diem {
+  flex: 1.4;
+}
+
+.search-bar__o--ngay {
+  flex: 1.8;
+}
+
+.search-bar__o--khach {
+  flex: 0.7;
+  border-right: none;
+}
+
+.search-bar__o .ant-select,
+.search-bar__o .ant-picker,
+.search-bar__o .ant-input-number {
+  width: 100%;
+}
+
+.search-bar__nut {
+  flex-shrink: 0;
+  height: 50px;
+  margin-bottom: 6px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 16px;
+}
+
+.search-bar__danh-sach {
+  min-width: min(340px, calc(100vw - 32px)) !important;
+  padding: 8px !important;
+  border-radius: 16px !important;
+  box-shadow: var(--do-bong) !important;
+}
+
+.search-bar__danh-sach .ant-select-item-option {
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.search-bar__danh-sach .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background: var(--mau-nen-phu);
+}
+
+.search-bar__danh-sach .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  font-weight: 400;
+  background: var(--mau-nhan);
+}
+
+.search-bar__danh-sach .ant-select-item-option-selected .dong-vi-tri::after {
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--mau-xanh-vua);
+  content: "\2713";
+}
+
+.dong-vi-tri {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mau-chu);
+}
+
+.dong-vi-tri__anh {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.dong-vi-tri__ten {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+.dong-vi-tri mark {
+  padding: 0 1px;
+  color: var(--mau-chinh);
+  background: var(--mau-nhan);
+  border-radius: 3px;
+}
+
+.ant-select-item-option-selected .dong-vi-tri mark {
+  background: #c9e3a4;
+}
+
+@media (max-width: 767px) {
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .search-bar__o {
+    padding: 4px 0 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--mau-vien);
+  }
+
+  .search-bar__o--khach {
+    border-bottom: none;
+  }
+
+  .search-bar__nut {
+    width: 100%;
+    margin-top: 8px;
+  }
+}

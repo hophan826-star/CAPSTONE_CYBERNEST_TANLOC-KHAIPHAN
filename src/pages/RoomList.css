@@ -1,0 +1,79 @@
+.room-list {
+  padding-top: 24px;
+}
+
+.room-list__tim-kiem {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.room-list__bo-cuc {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.room-list__phu {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--mau-chu-phu);
+}
+
+.room-list__tieu-de {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.room-list__trong {
+  margin: 48px 0;
+}
+
+.bo-loc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--mau-vien);
+}
+
+.bo-loc__gia {
+  width: 180px;
+}
+
+.bo-loc__tien-nghi {
+  flex: 1;
+  min-width: 220px;
+}
+
+.room-list__ban-do {
+  position: sticky;
+  top: 104px;
+  height: calc(100vh - 128px);
+  overflow: hidden;
+  border-radius: var(--bo-goc);
+}
+
+.room-list__ban-do iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 1023px) {
+  .room-list__bo-cuc {
+    grid-template-columns: 1fr;
+  }
+
+  .room-list__ban-do {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .room-list__tieu-de {
+    font-size: 22px;
+  }
+}

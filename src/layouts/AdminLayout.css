@@ -1,0 +1,94 @@
+.admin {
+  min-height: 100vh;
+}
+
+.admin__sider {
+  border-right: 1px solid var(--mau-vien);
+}
+
+.admin__logo {
+  padding: 24px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mau-chinh);
+}
+
+.admin__header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--mau-vien);
+}
+
+.admin__account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin__content {
+  margin: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: var(--bo-goc);
+}
+
+.admin__cho {
+  display: block;
+  margin: 80px auto;
+}
+
+.admin__dau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin__tieu-de {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.admin__tim-kiem {
+  max-width: 520px;
+  margin-bottom: 16px;
+}
+
+.admin__hinh {
+  width: 60px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: left center;
+  border-radius: 6px;
+}
+
+.admin__anh-dai-dien {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.admin__nhan {
+  margin: 0 0 8px;
+}
+
+.admin__tien-nghi {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 767px) {
+  .admin__content {
+    margin: 12px;
+    padding: 16px;
+  }
+}

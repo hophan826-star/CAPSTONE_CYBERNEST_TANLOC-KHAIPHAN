@@ -1,0 +1,258 @@
+/* Bảng màu xanh rêu. Đổi màu chủ đạo thì sửa ở đây và MAU_CHINH trong main.jsx (cho antd) */
+:root {
+  --mau-chinh: #1e493b;
+  --mau-nhan: #e4f2cd;
+  --mau-nhan-sang: #52b788;
+  --mau-xanh-vua: #2d6a4f;
+  --mau-chu: #203730;
+  --mau-chu-phu: #5d6d66;
+  --mau-vien: #e2e7dd;
+  --mau-vien-dam: #cfd7cb;
+  --mau-nen: #fbfaf6;
+  --mau-nen-phu: #f1f4ec;
+  --font-tieu-de: "Fraunces", Georgia, serif;
+  --bo-goc: 14px;
+  --do-bong: 0 8px 24px rgba(32, 55, 48, 0.12);
+  --do-bong-nhe: 0 1px 2px rgba(32, 55, 48, 0.06), 0 6px 16px rgba(32, 55, 48, 0.06);
+}
+
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", sans-serif;
+  color: var(--mau-chu);
+  background: var(--mau-nen);
+}
+
+h1,
+h2 {
+  font-family: var(--font-tieu-de);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--mau-chu);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 90%;
+  max-width: 2400px;
+  margin: 0 auto;
+}
+
+.section-title {
+  margin: 0 0 24px;
+  font-size: 34px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+/* Menu tài khoản: rê chuột vào thì hiện màu chủ đạo của trang, chữ trắng.
+   Thêm tên lớp menu-tai-khoan để selector mạnh hơn style mặc định của antd */
+.menu-tai-khoan.ant-dropdown .ant-dropdown-menu {
+  min-width: 180px;
+  padding: 6px;
+}
+
+.menu-tai-khoan.ant-dropdown .ant-dropdown-menu.ant-dropdown-menu-root .ant-dropdown-menu-item {
+  padding: 10px 14px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.menu-tai-khoan.ant-dropdown .ant-dropdown-menu.ant-dropdown-menu-root .ant-dropdown-menu-item:hover,
+.menu-tai-khoan.ant-dropdown .ant-dropdown-menu.ant-dropdown-menu-root .ant-dropdown-menu-item-active {
+  background: var(--mau-chinh);
+  color: #ffffff;
+}
+
+/* Nút 3D dùng chung: có cạnh dày ở dưới, bấm xuống thì lún 5px rồi thả ra thì nảy lên.
+   Kích thước, bo góc và cỡ chữ do từng nút tự đặt */
+.nut-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  background: linear-gradient(180deg, #2b6a54, var(--mau-chinh));
+  box-shadow:
+    0 6px 0 #0f2a20,
+    0 12px 20px rgba(15, 42, 32, 0.3);
+  font-family: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow:
+    0 1px 0 #0f2a20,
+    0 2px 0 #0b2219,
+    0 3px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  /* cubic-bezier có số 3.2 làm nút bật vượt lên quá vị trí cũ rồi mới dừng, nhìn như nảy */
+  transition:
+    transform 0.4s cubic-bezier(0.2, 3.2, 0.4, 1),
+    box-shadow 0.4s;
+}
+
+.nut-3d:hover {
+  filter: brightness(1.1);
+}
+
+.nut-3d:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 1px 0 #0f2a20,
+    0 3px 6px rgba(15, 42, 32, 0.3);
+  transition-duration: 0.05s;
+}
+
+.nut-3d:focus-visible {
+  outline: 3px solid var(--mau-nhan-sang);
+  outline-offset: 3px;
+}
+
+.khung-cho {
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--mau-vien) 30%, var(--mau-nen-phu) 50%, var(--mau-vien) 70%);
+  background-size: 300% 100%;
+  animation: quet-sang 1.4s ease infinite;
+}
+
+@keyframes quet-sang {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.hien-dan {
+  animation: hien-dan 0.4s ease both;
+}
+
+@keyframes hien-dan {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hiệu ứng khi cuộn tới: phần tử ẩn sẵn, hook useHienKhiCuon thêm class da-hien lúc nó vào màn hình */
+.cho-cuon {
+  opacity: 0;
+}
+
+.cho-cuon.da-hien {
+  animation: hien-dan 0.6s ease var(--tre, 0s) both;
+}
+
+/* Bật lên có độ nảy: thẻ nhô lên và phóng nhẹ, vượt quá chỗ đứng một chút rồi nảy về nhờ đường cong
+   cubic-bezier có giá trị lớn hơn 1 */
+.bat-len {
+  opacity: 0;
+}
+
+.bat-len.da-hien {
+  animation: bat-len 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--tre, 0s) both;
+}
+
+@keyframes bat-len {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Trượt xen kẽ: thẻ trượt vào từ trái hoặc phải tùy --tu-x do component đặt (âm là từ trái, dương là từ phải) */
+.truot-xen-ke {
+  opacity: 0;
+}
+
+.truot-xen-ke.da-hien {
+  animation: truot-vao 0.7s ease var(--tre, 0s) both;
+}
+
+@keyframes truot-vao {
+  from {
+    opacity: 0;
+    transform: translateX(var(--tu-x, -48px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Màn hình chờ đang che trang thì tạm dừng các hiệu ứng cuộn tới, để chúng chạy lúc người dùng đã nhìn thấy trang */
+.dang-loading :is(.cho-cuon, .truot-xen-ke, .bat-len).da-hien {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hien-dan,
+  .cho-cuon.da-hien,
+  .truot-xen-ke.da-hien,
+  .bat-len.da-hien,
+  .khung-cho {
+    animation: none;
+  }
+
+  .cho-cuon,
+  .truot-xen-ke,
+  .bat-len {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+}
+.nut-len-dau.ant-float-btn {
+  box-shadow:
+    0 5px 0 #0f2a20,
+    0 10px 18px rgba(15, 42, 32, 0.35);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 3.2, 0.4, 1),
+    box-shadow 0.4s;
+}
+
+.nut-len-dau.ant-float-btn-primary .ant-float-btn-body {
+  background: linear-gradient(180deg, #2b6a54, var(--mau-chinh));
+}
+
+.nut-len-dau.ant-float-btn:hover {
+  filter: brightness(1.1);
+}
+
+.nut-len-dau.ant-float-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #0f2a20,
+    0 3px 6px rgba(15, 42, 32, 0.3);
+  transition-duration: 0.05s;
+}
+
+.nut-len-dau.ant-float-btn .ant-float-btn-body .ant-float-btn-content .ant-float-btn-icon {
+  width: auto;
+  font-size: 24px;
+  filter: drop-shadow(0 2px 0 #0f2a20);
+}

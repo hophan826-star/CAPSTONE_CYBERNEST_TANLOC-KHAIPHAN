@@ -1,0 +1,52 @@
+.nut-yeu-thich {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--do-bong-nhe);
+  font-size: 18px;
+  color: var(--mau-chu);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.nut-yeu-thich:hover {
+  transform: scale(1.08);
+}
+
+.nut-yeu-thich:active {
+  transform: scale(0.9);
+}
+
+.nut-yeu-thich--da-thich {
+  color: #e0484f;
+}
+
+.nut-yeu-thich--nay {
+  animation: tim-nay 0.45s ease;
+}
+
+@keyframes tim-nay {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.45);
+  }
+  60% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nut-yeu-thich--nay {
+    animation: none;
+  }
+}

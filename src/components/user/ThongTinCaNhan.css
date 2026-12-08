@@ -1,0 +1,30 @@
+.thong-tin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px;
+  border: 1px solid var(--mau-vien);
+  border-radius: var(--bo-goc);
+  box-shadow: var(--do-bong-nhe);
+}
+
+.thong-tin__avatar {
+  margin-bottom: 8px;
+}
+
+.thong-tin__xac-minh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 16px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--mau-vien);
+  border-bottom: 1px solid var(--mau-vien);
+  color: var(--mau-chu-phu);
+}
+
+.thong-tin__chi-tiet {
+  width: 100%;
+  margin-bottom: 16px;
+}
