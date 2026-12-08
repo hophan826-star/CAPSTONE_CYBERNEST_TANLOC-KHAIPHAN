@@ -5,9 +5,7 @@ Dự án cuối khóa CyberSoft (Bootcamp 96, nhóm GP09): web đặt phòng gi�
 - Tác giả: **TanLoc & KhaiPhan**
 - API: [airbnbnew.cybersoft.edu.vn/swagger](https://airbnbnew.cybersoft.edu.vn/swagger/index.html)
 - Demo tham khảo: [demo5.cybersoft.edu.vn](https://demo5.cybersoft.edu.vn/)
-- Link deploy (Vercel): _cập nhật sau khi deploy_
-- Video demo (YouTube): _cập nhật sau khi đăng video_
-- Wireframe (Balsamiq): docs/CyberNest-wireframe.bmpr
+- Wireframe (Balsamiq): [docs/CyberNest-wireframe.bmpr](docs/CyberNest-wireframe.bmpr), xem nhanh bản PDF: [docs/Wireframe CyberNest.pdf](docs/Wireframe%20CyberNest.pdf)
 
 ## Công nghệ
 
@@ -82,31 +80,22 @@ Mỗi trang tự gọi API bằng `useState` + `useEffect` + `async/await`; ph�
 
 ## Phân công công việc
 
-Hai thành viên làm khối lượng tương đương nhau (mỗi người khoảng 3.000 dòng code), chia theo từng phần chức năng để mỗi người nắm trọn phần của mình.
-
-| Thành viên | Phần phụ trách                            | File chính                                                                                                                      |
-| ---------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| KhaiPhan   | Trang chủ                                 | `pages/Home`, `components/home/`, `SearchBar`, `NutKhach`                                                                       |
-| KhaiPhan   | Khung giao diện người dùng                | `Header`, `Footer`, `MenuDiDong`, `LoadingTrang`, `layouts/UserLayout`                                                          |
-| KhaiPhan   | Chi tiết phòng: ảnh, thông tin, bình luận | `pages/RoomDetail`, `components/room/ThuVienAnh`, `ThongTinPhong`, `BinhLuan`                                                   |
-| KhaiPhan   | Hỏi đáp                                   | `pages/HoiDap`, `utils/cauHoiThuongGap.js`                                                                                      |
-| KhaiPhan   | Quản trị: trang Quản lý vị trí            | `pages/admin/QuanLyViTri`, `components/admin/TruongViTri`, `services/viTriService.js`                                           |
-| KhaiPhan   | Hiệu ứng và responsive                    | `index.css`, `hooks/useHienKhiCuon`, `hooks/useSoChay`                                                                          |
-| KhaiPhan   | README và deploy Vercel                   | `README.md`, `vercel.json`                                                                                                      |
-| TanLoc     | Đặt phòng, hàm dùng chung và unit test    | `components/room/BookingCard`, `services/datPhongService.js`, `utils/helpers.js`, `utils/helpers.test.js`, `utils/constants.js` |
-| TanLoc     | Danh sách phòng, lọc, yêu thích           | `pages/RoomList`, `RoomCard`, `NutYeuThich`, `store/useYeuThichStore`, `store/useSearchStore`                                   |
-| TanLoc     | Đăng ký, đăng nhập, phân quyền            | `pages/DangNhap`, `pages/DangKy`, `layouts/AuthLayout`, `store/useAuthStore`, `services/api.js`, `App.jsx`                      |
-| TanLoc     | Trang cá nhân                             | `pages/InfoUser`, `components/user/`, `TruongNguoiDung`                                                                         |
-| TanLoc     | Quản trị: Người dùng, Phòng, Đặt phòng    | `layouts/AdminLayout`, `pages/admin/` (3 trang còn lại), `components/admin/`, `hooks/useThaoTacAdmin`, `useModalBieuMau`        |
-| TanLoc     | Wireframe Figma và bảng Trello            | Figma, Trello                                                                                                                   |
-| Cả hai     | Video demo YouTube                        | Mỗi người trình bày phần mình phụ trách                                                                                         |
-
-### Quy ước làm việc nhóm
-
-- Mỗi người làm trên nhánh riêng (ví dụ `feature/trang-chu`, `feature/chi-tiet-phong`), không đẩy thẳng vào `main`.
-- Làm xong thì tạo Pull Request, người còn lại xem qua rồi mới gộp vào `main`.
-- Viết thông điệp commit bằng tiếng Việt, nói rõ làm gì (ví dụ "Thêm lọc phòng theo mức giá").
-- Mỗi người tự commit phần mình phụ trách, để lịch sử GitHub thể hiện đúng ai làm gì.
+| Thành viên | Phần phụ trách                               | File chính                                                                                                                      |
+| ---------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| KhaiPhan   | Trang chủ                                    | `pages/Home`, `components/home/`, `SearchBar`, `NutKhach`                                                                       |
+| KhaiPhan   | Khung giao diện người dùng                   | `Header`, `Footer`, `MenuDiDong`, `LoadingTrang`, `layouts/UserLayout`                                                          |
+| KhaiPhan   | Chi tiết phòng: ảnh, thông tin, bình luận    | `pages/RoomDetail`, `components/room/ThuVienAnh`, `ThongTinPhong`, `BinhLuan`                                                   |
+| KhaiPhan   | Hỏi đáp                                      | `pages/HoiDap`, `utils/cauHoiThuongGap.js`                                                                                      |
+| KhaiPhan   | Quản trị: trang Quản lý vị trí               | `pages/admin/QuanLyViTri`, `components/admin/TruongViTri`, `services/viTriService.js`                                           |
+| KhaiPhan   | Hiệu ứng và responsive                       | `index.css`, `hooks/useHienKhiCuon`, `hooks/useSoChay`                                                                          |
+| KhaiPhan   | README và deploy Vercel                      | `README.md`, `vercel.json`                                                                                                      |
+| TanLoc     | Đặt phòng, hàm dùng chung và unit test       | `components/room/BookingCard`, `services/datPhongService.js`, `utils/helpers.js`, `utils/helpers.test.js`, `utils/constants.js` |
+| TanLoc     | Danh sách phòng, lọc, yêu thích              | `pages/RoomList`, `RoomCard`, `NutYeuThich`, `store/useYeuThichStore`, `store/useSearchStore`                                   |
+| TanLoc     | Đăng ký, đăng nhập, phân quyền               | `pages/DangNhap`, `pages/DangKy`, `layouts/AuthLayout`, `store/useAuthStore`, `services/api.js`, `App.jsx`                      |
+| TanLoc     | Trang cá nhân                                | `pages/InfoUser`, `components/user/`, `TruongNguoiDung`                                                                         |
+| TanLoc     | Quản trị: Người dùng, Phòng, Đặt phòng       | `layouts/AdminLayout`, `pages/admin/` (3 trang còn lại), `components/admin/`, `hooks/useThaoTacAdmin`, `useModalBieuMau`        |
+| TanLoc     | Wireframe Balsamiq và bảng quản lý công việc | `docs/CyberNest-wireframe.bmpr`, `docs/Quan ly cong viec CyberNest.xlsx`                                                        |
+| Cả hai     | Video demo YouTube                           | t                                                                                                                               |
 
 ## Giao diện
 
