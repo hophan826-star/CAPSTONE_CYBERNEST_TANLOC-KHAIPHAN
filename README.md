@@ -21,8 +21,6 @@ React 18 + Vite, React Router, Zustand, Axios, Ant Design 5 (form kiểm tra d�
 3. Chạy: `npm run dev`, mở http://localhost:3000
 4. Chạy test: `npm test`
 
-File `.env` không đưa lên GitHub. Khi deploy lên Vercel, vào **Settings → Environment Variables** thêm biến `VITE_TOKEN_CYBERSOFT`.
-
 ## Tài khoản quản trị
 
 Trang `/admin` chỉ mở được với tài khoản có `role = "ADMIN"`. Tạo admin đầu tiên: mở Swagger, gọi `POST /api/users` (điền tokenCybersoft) với `"role": "ADMIN"`. Sau đó đăng nhập vào web và dùng nút **Thêm quản trị viên** để tạo thêm.
