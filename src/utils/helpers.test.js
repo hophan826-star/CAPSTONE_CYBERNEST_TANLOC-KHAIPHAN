@@ -6,8 +6,10 @@ import {
   doiChuNhaTrongMoTa,
   gomViTriTheoTinh,
   hienThiNgay,
+  khoaNgayDatPhong,
   kiemTraNgayDaDat,
   kiemTraTrungLich,
+  laDonDangO,
   laDonSapToi,
   laViTriHopLe,
   layThongBaoLoi,
@@ -167,6 +169,54 @@ describe("kiemTraTrungLich", () => {
   it("không trùng khi đi trước hoặc đến sau đơn cũ", () => {
     expect(kiemTraTrungLich([dayjs("2026-12-08"), dayjs("2026-12-10")], DON_MAU)).toBe(false);
     expect(kiemTraTrungLich([dayjs("2026-12-13"), dayjs("2026-12-15")], DON_MAU)).toBe(false);
+  });
+});
+
+describe("khoaNgayDatPhong", () => {
+  // Tính theo hôm nay để test chạy ngày nào cũng đúng: phòng có khách ở từ ngày +5 tới sáng ngày +8
+  const homNay = dayjs().startOf("day");
+  const sauNgay = (soNgay) => homNay.add(soNgay, "day");
+  const donSapToi = [{ id: 2, maPhong: 1, ngayDen: sauNgay(5).format(), ngayDi: sauNgay(8).format() }];
+
+  it("khóa ngày đã qua, hôm nay vẫn chọn được", () => {
+    expect(khoaNgayDatPhong(sauNgay(-1), undefined, [])).toBe(true);
+    expect(khoaNgayDatPhong(homNay, undefined, [])).toBe(false);
+  });
+
+  it("chưa chọn ngày nào thì khóa những đêm đã có người ở", () => {
+    expect(khoaNgayDatPhong(sauNgay(5), undefined, donSapToi)).toBe(true);
+    expect(khoaNgayDatPhong(sauNgay(8), undefined, donSapToi)).toBe(false);
+  });
+
+  it("đã chọn ngày nhận phòng thì trả phòng được đúng ngày khách khác nhận phòng", () => {
+    expect(khoaNgayDatPhong(sauNgay(5), sauNgay(2), donSapToi)).toBe(false);
+  });
+
+  it("không cho chọn khoảng ngày chồng lên đơn khác", () => {
+    expect(khoaNgayDatPhong(sauNgay(6), sauNgay(2), donSapToi)).toBe(true);
+    expect(khoaNgayDatPhong(sauNgay(10), sauNgay(2), donSapToi)).toBe(true);
+  });
+
+  it("bấm ngày trả phòng trước rồi lùi về ngày nhận phòng cũng không được chồng lên đơn khác", () => {
+    expect(khoaNgayDatPhong(sauNgay(2), sauNgay(10), donSapToi)).toBe(true);
+    expect(khoaNgayDatPhong(sauNgay(8), sauNgay(10), donSapToi)).toBe(false);
+  });
+});
+
+describe("laDonDangO", () => {
+  const taoDon = (ngayDen, ngayDi) => ({
+    ngayDen: dayjs().add(ngayDen, "day").format(),
+    ngayDi: dayjs().add(ngayDi, "day").format(),
+  });
+
+  it("đã nhận phòng mà chưa tới ngày trả phòng là đang ở", () => {
+    expect(laDonDangO(taoDon(-1, 2))).toBe(true);
+    expect(laDonDangO(taoDon(0, 1))).toBe(true);
+  });
+
+  it("chưa tới ngày nhận phòng hoặc đã tới ngày trả phòng thì không phải đang ở", () => {
+    expect(laDonDangO(taoDon(1, 3))).toBe(false);
+    expect(laDonDangO(taoDon(-3, 0))).toBe(false);
   });
 });
 
