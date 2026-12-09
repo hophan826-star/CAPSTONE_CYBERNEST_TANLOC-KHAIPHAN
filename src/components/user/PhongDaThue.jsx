@@ -5,7 +5,7 @@ import dayjs from "dayjs";
 import RoomCard from "../RoomCard";
 import { layDatPhongTheoNguoiDung, xoaDatPhong } from "../../services/datPhongService";
 import { layDanhSachPhong } from "../../services/phongService";
-import { hienThiNgay, laDonSapToi, layThongBaoLoi, tinhSoDem, tinhTongTien } from "../../utils/helpers";
+import { hienThiNgay, laDonDangO, laDonSapToi, layThongBaoLoi, tinhSoDem, tinhTongTien } from "../../utils/helpers";
 
 function usePhongDaThue(maNguoiDung) {
   const { message } = App.useApp();
@@ -14,8 +14,8 @@ function usePhongDaThue(maNguoiDung) {
 
   const taiPhongDaThue = useCallback(async () => {
     try {
-      const danhSachDon = await layDatPhongTheoNguoiDung(maNguoiDung);
-      const tatCaPhong = await layDanhSachPhong();
+      // Hai API không phụ thuộc nhau nên gọi cùng lúc cho nhanh
+      const [danhSachDon, tatCaPhong] = await Promise.all([layDatPhongTheoNguoiDung(maNguoiDung), layDanhSachPhong()]);
 
       // Đơn đặt phòng chỉ có mã phòng, nên tìm thêm thông tin phòng để hiện hình và tên
       const ketQua = danhSachDon.map((don) => ({
@@ -46,14 +46,26 @@ function usePhongDaThue(maNguoiDung) {
   return { danhSachThue, dangTai, huyDon };
 }
 
+// Đơn sắp tới còn hủy được; đơn đang ở và đơn đã qua chỉ để xem lại
+const layNhanDon = (don) => {
+  if (laDonSapToi(don)) {
+    return { mau: "green", chu: "Sắp tới" };
+  }
+  if (laDonDangO(don)) {
+    return { mau: "blue", chu: "Đang ở" };
+  }
+  return { mau: "default", chu: "Đã qua" };
+};
+
 function DonThue({ don, onHuy }) {
   const soDem = tinhSoDem(dayjs(don.ngayDen), dayjs(don.ngayDi));
   const sapToi = laDonSapToi(don);
+  const nhan = layNhanDon(don);
 
   return (
     <RoomCard phong={don.phong}>
       <div className="don-thue">
-        <Tag color={sapToi ? "green" : "default"}>{sapToi ? "Sắp tới" : "Đã qua"}</Tag>
+        <Tag color={nhan.mau}>{nhan.chu}</Tag>
         <span>
           <CalendarOutlined /> {hienThiNgay(don.ngayDen)} → {hienThiNgay(don.ngayDi)} · {don.soLuongKhach} khách ·{" "}
           {soDem} đêm · Tổng <strong>${tinhTongTien(don.phong.giaTien, soDem)}</strong>
