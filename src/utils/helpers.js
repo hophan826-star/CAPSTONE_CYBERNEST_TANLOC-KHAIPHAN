@@ -119,4 +119,22 @@ export const kiemTraTrungLich = (khoangNgay, danhSachDon) =>
     (don) => khoangNgay[0].isBefore(dayjs(don.ngayDi), "day") && khoangNgay[1].isAfter(dayjs(don.ngayDen), "day"),
   );
 
+// Ngày bị khóa trên lịch đặt phòng. ngayDaChon là ngày khách đã bấm trước ở ô bên kia (chưa bấm thì để trống).
+// Chưa chọn ngày nào: khóa những đêm đã có người ở. Đã chọn một ngày: khóa ngày nào làm khoảng ngày chồng lên
+// đơn khác, nên vẫn trả phòng được đúng ngày khách khác nhận phòng
+export const khoaNgayDatPhong = (ngay, ngayDaChon, danhSachDon) => {
+  if (ngay.isBefore(dayjs(), "day")) {
+    return true;
+  }
+  if (!ngayDaChon) {
+    return kiemTraNgayDaDat(ngay, danhSachDon);
+  }
+  const khoangNgay = ngay.isBefore(ngayDaChon, "day") ? [ngay, ngayDaChon] : [ngayDaChon, ngay];
+  return kiemTraTrungLich(khoangNgay, danhSachDon);
+};
+
 export const laDonSapToi = (don) => dayjs(don.ngayDen).isAfter(dayjs(), "day");
+
+// Đơn đang ở: đã tới ngày nhận phòng nhưng chưa tới ngày trả phòng
+export const laDonDangO = (don) =>
+  !dayjs().isBefore(dayjs(don.ngayDen), "day") && dayjs().isBefore(dayjs(don.ngayDi), "day");
