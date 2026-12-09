@@ -2,13 +2,12 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { App, Button, DatePicker } from "antd";
 import { MinusOutlined, PlusOutlined, StarFilled } from "@ant-design/icons";
-import dayjs from "dayjs";
 import { useSoChay } from "../../hooks/useSoChay";
 import { useAuthStore } from "../../store/useAuthStore";
 import { useSearchStore } from "../../store/useSearchStore";
 import { datPhong, layDanhSachDatPhong } from "../../services/datPhongService";
 import { DINH_DANG_NGAY, DINH_DANG_NGAY_API, PHI_VE_SINH } from "../../utils/constants";
-import { kiemTraNgayDaDat, kiemTraTrungLich, layThongBaoLoi, tinhSoDem, tinhTongTien } from "../../utils/helpers";
+import { khoaNgayDatPhong, kiemTraTrungLich, layThongBaoLoi, tinhSoDem, tinhTongTien } from "../../utils/helpers";
 import "./BookingCard.css";
 
 // Theo đặc tả: lấy hết đơn đặt phòng rồi lọc theo mã phòng để biết những ngày đã có người đặt
@@ -121,7 +120,14 @@ function DauThe({ giaTien, diemTrungBinh, soDanhGia }) {
 }
 
 function ChonNgay({ khoangNgay, donCuaPhong, onDoi }) {
-  const khoaNgay = (ngay) => ngay.isBefore(dayjs(), "day") || kiemTraNgayDaDat(ngay, donCuaPhong);
+  // info.from là ngày khách vừa bấm ở ô bên kia, dùng để khóa những ngày làm khoảng ngày chồng lên đơn khác.
+  // Lúc kiểm tra lại ngày trả phòng đã chọn, antd không gửi info.from, nên lấy ngày nhận phòng đang chọn,
+  // để ngày trả phòng trùng ngày nhận phòng của đơn khác không bị đánh dấu sai
+  const khoaNgay = (ngay, info) => {
+    const laNgayTraPhongDaChon = Boolean(khoangNgay) && ngay.isSame(khoangNgay[1], "day");
+    const ngayDaChon = info?.from ?? (laNgayTraPhongDaChon ? khoangNgay[0] : undefined);
+    return khoaNgayDatPhong(ngay, ngayDaChon, donCuaPhong);
+  };
 
   return (
     <>
