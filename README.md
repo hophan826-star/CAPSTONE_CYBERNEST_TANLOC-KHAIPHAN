@@ -32,17 +32,17 @@ Trang `/admin` chỉ mở được với tài khoản có `role = "ADMIN"`. Tạ
 - Trang chủ: tìm theo địa điểm, ngày nhận/trả phòng, số khách; 8 điểm đến; mục "Ở bất cứ đâu".
 - Danh sách phòng theo vị trí kèm bản đồ Google; lọc theo số khách, mức giá và tiện nghi.
 - Chi tiết phòng: thư viện ảnh bấm vào xem từng tấm, chủ nhà, điểm nổi bật, tiện ích có icon, điểm đánh giá trung bình, bình luận có chấm sao (phải đăng nhập).
-- Đặt phòng: ngày đã có người đặt bị khóa trên lịch, nút +/− số khách, tự tính tiền (cộng phí vệ sinh $8), kiểm tra trùng ngày trước khi đặt.
+- Đặt phòng: ngày đã có người đặt bị khóa trên lịch; chọn ngày nhận phòng xong thì lịch chỉ cho chọn ngày trả phòng không chồng lên đơn khác (vẫn trả phòng được đúng ngày khách khác nhận phòng); nút +/− số khách, tự tính tiền (cộng phí vệ sinh $8), kiểm tra trùng ngày trước khi đặt.
 - Nút tim để lưu phòng yêu thích (lưu trong `localStorage`).
 - Trang Hỏi đáp (`/hoi-dap`): các câu hỏi thường gặp.
-- Đăng ký, đăng nhập; trang cá nhân: đổi ảnh đại diện, sửa hồ sơ, xem phòng đã thuê (hủy được đơn chưa tới ngày nhận phòng), xem phòng yêu thích.
+- Đăng ký, đăng nhập; trang cá nhân: đổi ảnh đại diện, sửa hồ sơ, xem phòng đã thuê với nhãn Sắp tới / Đang ở / Đã qua (hủy được đơn chưa tới ngày nhận phòng), xem phòng yêu thích.
 
 **Quản trị**: quản lý người dùng, vị trí, phòng, đặt phòng — tìm kiếm, phân trang, thêm, sửa, xóa, tải ảnh.
 
 **Kiến thức mở rộng**
 
 - Lazy loading: 4 trang quản trị dùng `React.lazy` + `Suspense`, chỉ tải khi admin mở tới.
-- Unit test bằng Vitest cho các hàm trong `src/utils/helpers.js` (lọc phòng, kiểm tra ngày đã đặt, trùng lịch...).
+- Unit test bằng Vitest cho các hàm trong `src/utils/helpers.js` (lọc phòng, kiểm tra ngày đã đặt, trùng lịch, khóa ngày trên lịch đặt phòng, đơn đang ở...).
 - Custom hook tự viết trong `src/hooks/`: `useHienKhiCuon` (hiệu ứng hiện khi cuộn tới, dùng `IntersectionObserver`), `useSoChay` (số chạy dần bằng `requestAnimationFrame`), `useDanhSachPhanTrang`, `useModalBieuMau`, `useThaoTacAdmin` (phần lặp lại của các trang quản trị).
 
 ## Cấu trúc thư mục
