@@ -22,7 +22,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px 24px;
-  /* Thẻ trượt vào từ ngoài mép nên phần thò ra phải bị cắt, nếu không trang sẽ cuộn ngang trên điện thoại */
+  /* thẻ trượt vào từ ngoài mép nên phần thò ra phải cắt, nếu không trang cuộn ngang trên điện thoại */
   overflow-x: clip;
 }
 
@@ -40,7 +40,7 @@
     scale 0.2s;
 }
 
-/* Dùng thuộc tính scale thay cho transform, vì animation hien-dan giữ transform nên sẽ đè mất hiệu ứng zoom */
+/* dùng thuộc tính scale thay transform vì animation hien-dan giữ transform, sẽ đè mất hiệu ứng zoom */
 .diem-den__item:hover {
   color: var(--mau-chu);
   box-shadow: var(--do-bong);

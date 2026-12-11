@@ -8,7 +8,7 @@ import Footer from "../components/Footer";
 export default function UserLayout() {
   const { pathname, hash, key } = useLocation();
 
-  // Đường dẫn có #ten-muc thì cuộn tới phần đó, không có thì lên đầu trang
+  // có #muc thì cuộn tới, không thì lên đầu trang; key đổi mỗi lần điều hướng nên bấm lại cùng #muc vẫn cuộn
   useEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });

@@ -2,13 +2,13 @@ import { VIDEO_BANNER } from "../../utils/constants";
 import "./HeroBanner.css";
 
 export default function HeroBanner() {
-  // Người dùng tắt hiệu ứng chuyển động trên máy thì video đứng yên ở ảnh chờ
+  // máy bật giảm chuyển động thì video đứng yên ở ảnh poster
   const giamChuyenDong = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
     <section className="hero">
       <div className="hero__nen" />
-      {/* muted + playsInline là bắt buộc để iPhone, iPad cho video tự phát */}
+      {/* iOS bắt buộc muted + playsInline thì video mới tự phát */}
       <video
         className="hero__video"
         src={VIDEO_BANNER.src}

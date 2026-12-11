@@ -13,7 +13,7 @@ export default function NutThaoTac({ tenDoiTuong, onXem, onSua, onTaiAnh, onXoa 
         Sửa
       </Button>
       {onTaiAnh && (
-        // beforeUpload trả về false để antd không tự gửi file, mình tự gọi API upload
+        // beforeUpload trả false để antd không tự gửi file, mình tự gọi API upload
         <Upload
           accept="image/*"
           showUploadList={false}

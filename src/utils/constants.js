@@ -7,8 +7,7 @@ export const VIDEO_BANNER = {
   poster: "/videos/poster-video.jpg",
 };
 
-// Hình đúng với tên địa điểm (ảnh mở từ Wikimedia Commons), xếp theo mã vị trí trên API.
-// Chỉ đổi hình hiển thị ở trang chủ, không sửa dữ liệu trên API
+// ảnh đúng địa điểm (Wikimedia Commons) theo mã vị trí API; chỉ đổi hình hiển thị, không sửa data API
 export const HINH_DIEM_DEN = {
   1: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Notre_dame_saigon.jpg/330px-Notre_dame_saigon.jpg",
   2: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg/330px-M%E1%BB%99t_c%E1%BA%A3nh_%E1%BB%9F_ch%E1%BB%A3_n%E1%BB%95i_C%C3%A1i_R%C4%83ng.jpg",
@@ -20,7 +19,7 @@ export const HINH_DIEM_DEN = {
   8: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Mui_Ne2.jpg/330px-Mui_Ne2.jpg",
 };
 
-// API không có thông tin chủ nhà, nên mọi phòng dùng chung tên chủ nhà này
+// API không có chủ nhà nên mọi phòng dùng chung tên này
 export const CHU_NHA = "TanLoc & KhaiPhan";
 
 export const PHI_VE_SINH = 8;
@@ -36,7 +35,7 @@ export const QUY_TAC_MAT_KHAU = [
 
 export const SO_DONG_MOI_TRANG = 10;
 
-// key trùng với tên trường true/false của phòng trên API
+// key = tên trường true/false của phòng trên API
 export const DANH_SACH_TIEN_NGHI = [
   { key: "wifi", ten: "Wifi" },
   { key: "bep", ten: "Bếp" },
@@ -48,6 +47,5 @@ export const DANH_SACH_TIEN_NGHI = [
   { key: "banUi", ten: "Bàn ủi" },
 ];
 
-// Mọi phòng CyberNest đều có các tiện nghi này, dù dữ liệu API của một số phòng chưa ghi.
-// API tách "bàn là" và "bàn ủi" thành hai trường dù là một đồ dùng, nên chỉ giữ lại bàn ủi
+// phòng nào cũng có dù API chưa ghi; API tách "bàn là"/"bàn ủi" thành 2 trường nên chỉ giữ banUi
 export const TIEN_NGHI_MAC_DINH = ["wifi", "tivi", "banUi"];

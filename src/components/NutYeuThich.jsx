@@ -20,7 +20,7 @@ export default function NutYeuThich({ maPhong }) {
   const daThich = danhSachYeuThich.includes(maPhong);
   const [dangNay, setDangNay] = useState(false);
 
-  // Chỉ nảy lúc vừa bấm thích, không nảy khi trang vừa mở mà phòng đã được thích từ trước
+  // chỉ nảy lúc vừa bấm thích, không nảy khi mở trang mà phòng đã thích sẵn
   const handleBam = () => {
     doiYeuThich(maPhong);
     setDangNay(!daThich);

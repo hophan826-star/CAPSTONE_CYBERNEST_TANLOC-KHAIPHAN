@@ -9,7 +9,7 @@ import { doiHinhMacDinh, layThongBaoLoi } from "../utils/helpers";
 import { HINH_DIEM_DEN } from "../utils/constants";
 import "./Home.css";
 
-// Mỗi ô là một phòng có thật trong API, bấm vào sẽ tới thẻ đặt phòng của phòng đó
+// mỗi ô trỏ tới 1 phòng có thật trên API, bấm vào cuộn tới thẻ đặt phòng
 const LOAI_CHO_O = [
   {
     maPhong: 1,

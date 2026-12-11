@@ -12,7 +12,7 @@ const DUNG_LUONG_ANH_TOI_DA = 2 * 1024 * 1024;
 
 function NutDoiAnh({ onChonAnh }) {
   return (
-    // beforeUpload trả về false để antd không tự gửi file, mình tự gọi API upload
+    // beforeUpload trả false để antd không tự gửi file, mình tự gọi API upload
     <Upload
       accept="image/*"
       showUploadList={false}

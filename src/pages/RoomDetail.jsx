@@ -20,7 +20,7 @@ function usePhong(id) {
   const [dangTai, setDangTai] = useState(true);
 
   useEffect(() => {
-    // Vài phòng do người khác thêm có mã vị trí không tồn tại, khi đó chỉ ẩn dòng vị trí, không báo lỗi
+    // mã vị trí không tồn tại (phòng người khác thêm) → chỉ ẩn dòng vị trí, không báo lỗi
     const taiViTri = async (maViTri) => {
       try {
         setViTri(await layViTriTheoId(maViTri));
@@ -54,6 +54,7 @@ function useBinhLuanPhong(maPhong) {
   const taiBinhLuan = useCallback(async () => {
     try {
       const ketQua = await layBinhLuanTheoPhong(maPhong);
+      // bỏ bình luận rỗng, reverse để bình luận mới lên đầu
       const coNoiDung = ketQua.filter((binhLuan) => binhLuan.noiDung?.trim());
       setDanhSachBinhLuan(coNoiDung.reverse());
     } catch (error) {
@@ -68,8 +69,8 @@ function useBinhLuanPhong(maPhong) {
   return { danhSachBinhLuan, taiBinhLuan };
 }
 
-// Link có #dat-phong (bấm từ trang chủ): lúc mới vào trang chỉ có khung xám,
-// nên phải đợi tải xong phòng thì mới có thẻ đặt phòng để cuộn tới
+// link có #dat-phong (bấm từ trang chủ): lúc mới vào chỉ có khung chờ,
+// nên đợi tải xong phòng mới có thẻ đặt phòng để cuộn tới
 function useCuonToiMuc(dangTai) {
   const { hash } = useLocation();
 

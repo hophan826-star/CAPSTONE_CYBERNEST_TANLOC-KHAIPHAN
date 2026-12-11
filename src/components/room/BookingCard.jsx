@@ -10,7 +10,7 @@ import { DINH_DANG_NGAY, DINH_DANG_NGAY_API, PHI_VE_SINH } from "../../utils/con
 import { khoaNgayDatPhong, kiemTraTrungLich, layThongBaoLoi, tinhSoDem, tinhTongTien } from "../../utils/helpers";
 import "./BookingCard.css";
 
-// Theo đặc tả: lấy hết đơn đặt phòng rồi lọc theo mã phòng để biết những ngày đã có người đặt
+// API không lọc theo phòng: lấy hết đơn rồi lọc theo maPhong
 function useDonCuaPhong(maPhong) {
   const { message } = App.useApp();
   const [donCuaPhong, setDonCuaPhong] = useState([]);
@@ -85,7 +85,7 @@ function BangTinhTien({ giaTien, soDem }) {
   );
 }
 
-// Vòng tròn và dấu tick là hai nét SVG, CSS vẽ dần từng nét (xem .dau-tick trong BookingCard.css)
+// vòng tròn + dấu tick là 2 nét SVG, CSS vẽ dần từng nét (.dau-tick)
 function DauTick() {
   return (
     <svg className="dau-tick" viewBox="0 0 52 52" aria-hidden="true">
@@ -95,7 +95,7 @@ function DauTick() {
   );
 }
 
-// Trả về lời nhắc nếu chưa đặt được, trả về chuỗi rỗng nếu mọi thứ hợp lệ
+// trả lời nhắc lỗi, hợp lệ thì trả chuỗi rỗng
 const kiemTraDonDat = (khoangNgay, soDem, donCuaPhong) => {
   if (soDem < 1) {
     return "Vui lòng chọn ngày nhận phòng và ngày trả phòng (ít nhất 1 đêm)";
@@ -120,9 +120,9 @@ function DauThe({ giaTien, diemTrungBinh, soDanhGia }) {
 }
 
 function ChonNgay({ khoangNgay, donCuaPhong, onDoi }) {
-  // info.from là ngày khách vừa bấm ở ô bên kia, dùng để khóa những ngày làm khoảng ngày chồng lên đơn khác.
-  // Lúc kiểm tra lại ngày trả phòng đã chọn, antd không gửi info.from, nên lấy ngày nhận phòng đang chọn,
-  // để ngày trả phòng trùng ngày nhận phòng của đơn khác không bị đánh dấu sai
+  // info.from = ngày khách vừa bấm ở ô bên kia, dùng để khóa ngày làm khoảng chồng lên đơn khác
+  // kiểm lại ngày trả đã chọn thì antd không gửi info.from → lấy ngày nhận đang chọn,
+  // để ngày trả trùng ngày nhận của đơn khác không bị khóa nhầm
   const khoaNgay = (ngay, info) => {
     const laNgayTraPhongDaChon = Boolean(khoangNgay) && ngay.isSame(khoangNgay[1], "day");
     const ngayDaChon = info?.from ?? (laNgayTraPhongDaChon ? khoangNgay[0] : undefined);
@@ -159,7 +159,7 @@ const taoDonDatPhong = (maPhong, khoangNgay, soKhach, maNguoiDung) => ({
   maNguoiDung,
 });
 
-// Hỏi lại khách rồi mới gửi đơn lên API, gửi xong gọi onDaDat để tải lại lịch đã đặt
+// hỏi xác nhận rồi mới gửi API, xong gọi onDaDat để tải lại lịch đã đặt
 function useGuiDonDatPhong(phong, onDaDat) {
   const { message, modal } = App.useApp();
   const userLogin = useAuthStore((state) => state.userLogin);
@@ -197,6 +197,7 @@ export default function BookingCard({ phong, diemTrungBinh, soDanhGia }) {
   const userLogin = useAuthStore((state) => state.userLogin);
   const timKiemDaLuu = useSearchStore();
   const [khoangNgay, setKhoangNgay] = useState(timKiemDaLuu.khoangNgay);
+  // số khách đã tìm ở trang chủ không được vượt sức chứa phòng
   const [soKhach, setSoKhach] = useState(Math.min(timKiemDaLuu.soKhach, phong.khach));
   const { donCuaPhong, taiDonCuaPhong } = useDonCuaPhong(phong.id);
   const soDem = khoangNgay ? tinhSoDem(khoangNgay[0], khoangNgay[1]) : 0;

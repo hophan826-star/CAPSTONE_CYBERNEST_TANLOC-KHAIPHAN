@@ -13,6 +13,7 @@ import { capNhatNguoiDung, layNguoiDungPhanTrang, themNguoiDung, xoaNguoiDung } 
 import { QUY_TAC_MAT_KHAU } from "../../utils/constants";
 import { hienThiNgay } from "../../utils/helpers";
 
+// thêm từ trang admin nên mặc định tạo quản trị viên
 const NGUOI_DUNG_MOI = { gender: true, role: "ADMIN" };
 
 const LUA_CHON_VAI_TRO = [
@@ -38,6 +39,7 @@ const COT_NGUOI_DUNG = [
   },
 ];
 
+// mật khẩu chỉ nhập khi thêm mới, sửa thì không đổi mật khẩu
 function TruongTaiKhoan({ laThemMoi }) {
   return (
     <>

@@ -149,8 +149,8 @@
   }
 }
 
-/* Dấu tick vẽ dần: nét vòng tròn vẽ trước, nét tick vẽ sau.
-   stroke-dasharray bằng chiều dài nét, stroke-dashoffset giảm từ chiều dài về 0 thì nét hiện ra */
+/* dấu tick vẽ dần: vòng tròn vẽ trước, tick vẽ sau
+   stroke-dasharray = chiều dài nét, stroke-dashoffset giảm từ chiều dài về 0 thì nét hiện ra */
 .dau-tick {
   width: 56px;
   height: 56px;

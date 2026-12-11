@@ -14,7 +14,7 @@ import DangKy from "./pages/DangKy";
 import NotFound from "./pages/NotFound";
 import LoadingTrang from "./components/LoadingTrang";
 
-// Lazy loading: trang quản trị chỉ admin mới dùng, nên tách file riêng và chỉ tải khi admin mở tới
+// lazy: trang quản trị chỉ admin dùng nên tách file, mở tới mới tải
 const QuanLyNguoiDung = lazy(() => import("./pages/admin/QuanLyNguoiDung"));
 const QuanLyViTri = lazy(() => import("./pages/admin/QuanLyViTri"));
 const QuanLyPhong = lazy(() => import("./pages/admin/QuanLyPhong"));
@@ -24,7 +24,7 @@ export default function App() {
   const userLogin = useAuthStore((state) => state.userLogin);
   const laAdmin = userLogin?.user.role === "ADMIN";
 
-  // Chưa đăng nhập thì về trang đăng nhập; đã đăng nhập nhưng không phải admin thì về trang chủ
+  // chưa đăng nhập → /dangnhap; đã đăng nhập nhưng không phải admin → /
   const trangAdmin = laAdmin ? <AdminLayout /> : <Navigate to={userLogin ? "/" : "/dangnhap"} replace />;
 
   return (

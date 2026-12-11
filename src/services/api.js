@@ -8,7 +8,7 @@ export const api = axios.create({
 api.interceptors.request.use((config) => {
   config.headers.tokenCybersoft = import.meta.env.VITE_TOKEN_CYBERSOFT;
 
-  // API CyberSoft nhận token đăng nhập qua header "token" (không phải "Authorization: Bearer")
+  // API CyberSoft nhận token đăng nhập qua header "token" (không phải Authorization Bearer)
   const userLogin = useAuthStore.getState().userLogin;
   if (userLogin) {
     config.headers.token = userLogin.token;
@@ -16,7 +16,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// API luôn trả về dạng { statusCode, message, content }, nên lấy sẵn phần content
+// API luôn trả { statusCode, message, content } → lấy sẵn content
 api.interceptors.response.use((response) => response.data.content);
 
 export const taoFormData = (file) => {

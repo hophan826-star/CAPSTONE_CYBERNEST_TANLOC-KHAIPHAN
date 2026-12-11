@@ -9,10 +9,10 @@ import {
   TIEN_NGHI_MAC_DINH,
 } from "./constants";
 
-// Plugin để dayjs đọc được ngày dạng "29/11/1993"
+// plugin để dayjs đọc được ngày dạng "29/11/1993"
 dayjs.extend(customParseFormat);
 
-// Lỗi từ API có dạng { statusCode, message, content: "nội dung lỗi" }
+// lỗi API dạng { statusCode, message, content: "nội dung lỗi" }
 export const layThongBaoLoi = (error) => {
   const noiDung = error.response?.data?.content;
   if (typeof noiDung === "string") {
@@ -25,22 +25,22 @@ export const doiHinhMacDinh = (event) => {
   event.target.src = HINH_MAC_DINH;
 };
 
-// Bỏ dấu và viết thường để gõ "ha noi" vẫn tìm ra "Hà Nội"
+// NFD tách dấu ra khỏi chữ rồi xóa; "đ" không tách được nên replace riêng ("ha noi" tìm ra "Hà Nội")
 export const boDau = (chuoi) => chuoi.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
 
-// API có sẵn vài vị trí rác (tên và tỉnh đều là "string"), ô tìm địa điểm không hiện những vị trí này
+// lọc vị trí rác trên API (tên và tỉnh đều là "string")
 const laChuHopLe = (chu) => Boolean(chu) && chu.trim() !== "" && chu.trim().toLowerCase() !== "string";
 
 export const laViTriHopLe = (viTri) => laChuHopLe(viTri.tenViTri) && laChuHopLe(viTri.tinhThanh);
 
-// Mỗi tỉnh thành chỉ giữ vị trí đầu tiên (Quận 1 và Quận 2 cùng thuộc Hồ Chí Minh thì chỉ lấy Quận 1)
+// mỗi tỉnh chỉ giữ vị trí đầu tiên (findIndex === thuTu), vd Quận 1 và Quận 2 chỉ lấy Quận 1
 export const gomViTriTheoTinh = (danhSachViTri) =>
   danhSachViTri.filter(
     (viTri, thuTu) =>
       danhSachViTri.findIndex((item) => boDau(item.tinhThanh.trim()) === boDau(viTri.tinhThanh.trim())) === thuTu,
   );
 
-// Dữ liệu API có ngày dạng "29/11/1993", "5/11/1993", "29-11-1993" hoặc "1993-11-29T00:00:00"
+// API trả ngày nhiều dạng: 29/11/1993, 5/11/1993, 29-11-1993, 1993-11-29T00:00:00
 const CAC_DANG_NGAY_VIET = [DINH_DANG_NGAY, "D/M/YYYY", "DD-MM-YYYY"];
 
 export const docNgay = (chuoiNgay) => {
@@ -53,6 +53,7 @@ export const docNgay = (chuoiNgay) => {
     return ngay;
   }
 
+  // dạng ISO (có T00:00:00) không khớp list trên nên parse thường
   const ngayKhac = dayjs(chuoiNgay);
   if (ngayKhac.isValid()) {
     return ngayKhac;
@@ -68,12 +69,12 @@ export const hienThiNgay = (chuoiNgay) => {
   return ngay.format(DINH_DANG_NGAY);
 };
 
-// API có vài đơn ngày đi trước ngày đến, khi đó tính 0 đêm thay vì ra số âm
+// data API có đơn ngày đi < ngày đến → tính 0 đêm, không ra số âm
 export const tinhSoDem = (ngayDen, ngayDi) => Math.max(ngayDi.startOf("day").diff(ngayDen.startOf("day"), "day"), 0);
 
 export const tinhTongTien = (giaTien, soDem) => giaTien * soDem + PHI_VE_SINH;
 
-// Bình luận 0 sao là bình luận chưa chấm điểm, nên không tính vào điểm trung bình
+// bình luận 0 sao là chưa chấm điểm nên không tính; mỗi bình luận tối đa 5 sao
 export const tinhDiemDanhGia = (danhSachBinhLuan) => {
   const coSao = danhSachBinhLuan.filter((binhLuan) => binhLuan.saoBinhLuan > 0);
   if (coSao.length === 0) {
@@ -91,7 +92,8 @@ export const layTienNghi = (phong) => DANH_SACH_TIEN_NGHI.filter((tienNghi) => c
 export const moTaSoLuong = (phong) =>
   `${phong.khach} khách · ${phong.phongNgu} phòng ngủ · ${phong.giuong} giường · ${phong.phongTam} phòng tắm`;
 
-// Mô tả phòng trên API ghi tên chủ nhà khác nhau ở từng phòng, nên khi hiển thị đổi về chủ nhà chung của CyberNest
+// mô tả API ghi chủ nhà mỗi phòng một kiểu → đổi về CHU_NHA chung
+// replace 1: câu giới thiệu chủ nhà; replace 2: "<tên> là Chủ nhà siêu cấp"
 export const doiChuNhaTrongMoTa = (moTa) =>
   moTa
     .replace(
@@ -100,7 +102,8 @@ export const doiChuNhaTrongMoTa = (moTa) =>
     )
     .replace(/.+ là Chủ nhà siêu cấp/g, `${CHU_NHA} là Chủ nhà xuất sắc`);
 
-// boLoc có dạng { soKhach, giaToiDa, tienNghi }; giaToiDa để trống là không giới hạn giá
+// boLoc = { soKhach, giaToiDa, tienNghi }; giaToiDa rỗng = không giới hạn giá
+// phòng hiện khi sức chứa >= soKhach (phòng lớn hơn vẫn phù hợp)
 export const locPhong = (danhSachPhong, boLoc) =>
   danhSachPhong.filter((phong) => {
     const duCho = phong.khach >= boLoc.soKhach;
@@ -109,19 +112,19 @@ export const locPhong = (danhSachPhong, boLoc) =>
     return duCho && hopGia && duTienNghi;
   });
 
-// Khách ở từ ngày đến tới trước ngày đi, nên ngày đi của đơn cũ vẫn cho người khác nhận phòng
+// đêm đã đặt = [ngayDen, ngayDi): ngày đi của đơn cũ vẫn cho khách khác nhận phòng
 export const kiemTraNgayDaDat = (ngay, danhSachDon) =>
   danhSachDon.some((don) => !ngay.isBefore(dayjs(don.ngayDen), "day") && ngay.isBefore(dayjs(don.ngayDi), "day"));
 
-// Hai khoảng ngày bị trùng khi khoảng này bắt đầu trước lúc khoảng kia kết thúc và ngược lại
+// 2 khoảng trùng nhau khi A bắt đầu trước lúc B kết thúc và A kết thúc sau lúc B bắt đầu
 export const kiemTraTrungLich = (khoangNgay, danhSachDon) =>
   danhSachDon.some(
     (don) => khoangNgay[0].isBefore(dayjs(don.ngayDi), "day") && khoangNgay[1].isAfter(dayjs(don.ngayDen), "day"),
   );
 
-// Ngày bị khóa trên lịch đặt phòng. ngayDaChon là ngày khách đã bấm trước ở ô bên kia (chưa bấm thì để trống).
-// Chưa chọn ngày nào: khóa những đêm đã có người ở. Đã chọn một ngày: khóa ngày nào làm khoảng ngày chồng lên
-// đơn khác, nên vẫn trả phòng được đúng ngày khách khác nhận phòng
+// ngayDaChon = ngày khách đã bấm ở ô bên kia (chưa bấm thì rỗng)
+// chưa chọn: khóa các đêm đã có người ở; đã chọn: khóa ngày nào làm khoảng chồng lên đơn khác,
+// nên vẫn trả phòng được đúng ngày khách khác nhận phòng
 export const khoaNgayDatPhong = (ngay, ngayDaChon, danhSachDon) => {
   if (ngay.isBefore(dayjs(), "day")) {
     return true;
@@ -129,12 +132,12 @@ export const khoaNgayDatPhong = (ngay, ngayDaChon, danhSachDon) => {
   if (!ngayDaChon) {
     return kiemTraNgayDaDat(ngay, danhSachDon);
   }
+  // ô nào bấm trước cũng được, xếp lại ngày sớm trước
   const khoangNgay = ngay.isBefore(ngayDaChon, "day") ? [ngay, ngayDaChon] : [ngayDaChon, ngay];
   return kiemTraTrungLich(khoangNgay, danhSachDon);
 };
 
 export const laDonSapToi = (don) => dayjs(don.ngayDen).isAfter(dayjs(), "day");
 
-// Đơn đang ở: đã tới ngày nhận phòng nhưng chưa tới ngày trả phòng
 export const laDonDangO = (don) =>
   !dayjs().isBefore(dayjs(don.ngayDen), "day") && dayjs().isBefore(dayjs(don.ngayDi), "day");

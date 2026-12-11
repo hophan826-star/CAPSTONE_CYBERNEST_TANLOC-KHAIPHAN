@@ -24,6 +24,7 @@ export default function PhongYeuThich() {
     taiPhong();
   }, [message]);
 
+  // chỉ lưu mã phòng yêu thích ở localStorage → tải hết phòng rồi lọc theo mã
   const phongYeuThich = tatCaPhong.filter((phong) => danhSachYeuThich.includes(phong.id));
 
   if (dangTai) {

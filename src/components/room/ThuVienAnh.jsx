@@ -3,8 +3,8 @@ import { Button, Modal } from "antd";
 import { LeftOutlined, PictureOutlined, RightOutlined } from "@ant-design/icons";
 import "./ThuVienAnh.css";
 
-// Ảnh phòng của API là 1 ảnh ghép 5 tấm: 1 tấm lớn bên trái, 4 tấm nhỏ bên phải.
-// Mỗi ô dưới đây chỉ hiện 1 tấm trong ảnh ghép, bằng cách phóng to ảnh (kichThuoc) rồi dời tới đúng chỗ (viTri).
+// ảnh phòng API là 1 ảnh ghép 5 tấm (1 lớn bên trái, 4 nhỏ bên phải)
+// mỗi ô phóng ảnh (kichThuoc) rồi dời (viTri) để chỉ lộ đúng 1 tấm
 const O_ANH_GHEP = [
   { kichThuoc: "204% auto", viTri: "0% 50%" },
   { kichThuoc: "435% auto", viTri: "67% 0%" },
@@ -13,7 +13,7 @@ const O_ANH_GHEP = [
   { kichThuoc: "435% auto", viTri: "100% 100%" },
 ];
 
-// Phòng do người khác thêm vào chỉ có 1 tấm ảnh bình thường
+// phòng do người khác thêm chỉ có 1 ảnh thường
 const O_ANH_DON = [{ kichThuoc: "cover", viTri: "center" }];
 
 const taoKieuO = (hinhAnh, o) => ({
@@ -31,7 +31,7 @@ function KhongCoAnh() {
   );
 }
 
-// oDangXem là số thứ tự ô đang phóng to, null là cửa sổ đang đóng
+// oDangXem = thứ tự ô đang phóng, null = đang đóng
 function CuaSoXemAnh({ hinhAnh, tenPhong, danhSachO, oDangXem, onDoiO }) {
   return (
     <Modal open={oDangXem !== null} title={tenPhong} footer={null} width={960} centered onCancel={() => onDoiO(null)}>
@@ -71,20 +71,20 @@ export default function ThuVienAnh({ hinhAnh, tenPhong }) {
 
   const danhSachO = laAnhGhep ? O_ANH_GHEP : O_ANH_DON;
 
-  // Ảnh ghép rất dài (rộng gần gấp 3 lần cao), ảnh thường thì không
+  // ảnh ghép rất dài (rộng/cao > 2.5), ảnh thường thì không
   const kiemTraAnh = (event) => {
     const anh = event.target;
     setLaAnhGhep(anh.naturalWidth / anh.naturalHeight > 2.5);
   };
 
-  // Phòng không có ảnh hoặc link ảnh hỏng (ví dụ "room.jpg")
+  // không có ảnh hoặc link ảnh hỏng (vd "room.jpg")
   if (!hinhAnh || anhLoi) {
     return <KhongCoAnh />;
   }
 
   return (
     <>
-      {/* Ảnh ẩn này chỉ dùng để biết kích thước ảnh và biết ảnh có bị lỗi không */}
+      {/* img ẩn chỉ để đo kích thước và bắt lỗi tải ảnh */}
       <img src={hinhAnh} alt="" hidden onLoad={kiemTraAnh} onError={() => setAnhLoi(true)} />
 
       <div className={laAnhGhep ? "thu-vien thu-vien--ghep" : "thu-vien"}>

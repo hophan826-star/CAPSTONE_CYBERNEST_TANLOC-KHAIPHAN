@@ -15,6 +15,7 @@ const locViTri = (tuKhoa, luaChon) => boDau(luaChon.label).includes(boDau(tuKhoa
 
 function ChuNoiBat({ chu, tuKhoa }) {
   const tuKhoaGon = tuKhoa.trim();
+  // tìm trên chuỗi đã bỏ dấu rồi cắt theo vị trí đó trên chuỗi gốc (boDau không đổi độ dài)
   const batDau = tuKhoaGon ? boDau(chu).indexOf(boDau(tuKhoaGon)) : -1;
   if (batDau < 0) {
     return chu;
@@ -55,7 +56,7 @@ function OTimKiem({ id, nhan, bienThe, children }) {
   );
 }
 
-// Ô địa điểm chỉ hiện tên tỉnh thành. Mỗi tỉnh đại diện bởi vị trí đầu tiên của nó trên API
+// ô chỉ hiện tên tỉnh; mỗi tỉnh đại diện bằng vị trí đầu tiên của nó trên API
 function OChonDiaDiem({ maViTri, onChange }) {
   const danhSachViTri = useDanhSachViTri().filter(laViTriHopLe);
   const luaChonTinh = gomViTriTheoTinh(danhSachViTri).map((viTri) => ({

@@ -22,7 +22,7 @@ const COT_DAT_PHONG = [
   { title: "Số khách", dataIndex: "soLuongKhach" },
 ];
 
-// API đặt phòng không có phân trang, nên lấy hết về rồi tìm kiếm và chia trang ngay trên bảng
+// API đặt phòng không phân trang → lấy hết, tìm kiếm và chia trang ngay trên bảng
 function useTatCaDonDatPhong() {
   const { message } = App.useApp();
   const [danhSach, setDanhSach] = useState([]);
@@ -46,12 +46,12 @@ function useTatCaDonDatPhong() {
   return { danhSach, dangTai, taiDanhSach };
 }
 
-// Trả về lời nhắc nếu đơn chưa hợp lệ, trả về chuỗi rỗng nếu lưu được
+// trả lời nhắc lỗi, hợp lệ thì trả chuỗi rỗng
 const kiemTraDon = ({ maPhong, ngayDen, ngayDi }, danhSach, laThemMoi) => {
   if (!ngayDi.isAfter(ngayDen, "day")) {
     return "Ngày đi phải sau ngày đến";
   }
-  // Chỉ chặn trùng lịch khi thêm mới, vì dữ liệu cũ trên API có sẵn những đơn trùng ngày
+  // chỉ chặn trùng lịch khi thêm mới vì data cũ trên API đã có sẵn đơn trùng ngày
   const donCuaPhong = danhSach.filter((don) => don.maPhong === maPhong);
   if (laThemMoi && kiemTraTrungLich([ngayDen, ngayDi], donCuaPhong)) {
     return "Phòng đã có người đặt trong khoảng ngày này";
@@ -59,6 +59,7 @@ const kiemTraDon = ({ maPhong, ngayDen, ngayDi }, danhSach, laThemMoi) => {
   return "";
 };
 
+// tìm theo mã phòng hoặc mã người dùng, lọc ngay trên danh sách đã tải
 const locDonTheoTuKhoa = (danhSach, tuKhoa) =>
   danhSach.filter((don) => String(don.maPhong).includes(tuKhoa) || String(don.maNguoiDung).includes(tuKhoa));
 
@@ -77,6 +78,7 @@ export default function QuanLyDatPhong() {
       message.error(loiNhac);
       return;
     }
+    // đổi dayjs về chuỗi đúng định dạng API trước khi gửi
     luu({
       ...values,
       ngayDen: values.ngayDen.format(DINH_DANG_NGAY_API),
@@ -84,6 +86,7 @@ export default function QuanLyDatPhong() {
     });
   };
 
+  // form dùng dayjs cho ngày, nên khi sửa phải đổi chuỗi ngày từ API sang dayjs
   const cotThaoTac = {
     title: "Thao tác",
     key: "thaoTac",
@@ -98,7 +101,7 @@ export default function QuanLyDatPhong() {
 
   return (
     <>
-      {/* Nút thêm chờ tải xong danh sách đơn, vì cần danh sách này để kiểm tra trùng lịch */}
+      {/* nút thêm chờ tải xong danh sách vì cần nó để kiểm tra trùng lịch */}
       <DauTrangQuanLy
         tieuDe="Quản lý đặt phòng"
         chuNutThem="Thêm đơn đặt phòng"

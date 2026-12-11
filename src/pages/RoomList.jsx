@@ -17,7 +17,7 @@ const LUA_CHON_GIA = [
   { value: 500, label: "Dưới $500 / đêm" },
 ];
 
-// Tiện nghi mặc định phòng nào cũng có nên không cần lọc
+// tiện nghi mặc định phòng nào cũng có nên không cần lọc
 const LUA_CHON_TIEN_NGHI = DANH_SACH_TIEN_NGHI.filter((tienNghi) => !TIEN_NGHI_MAC_DINH.includes(tienNghi.key)).map(
   (tienNghi) => ({ value: tienNghi.key, label: tienNghi.ten }),
 );
@@ -109,7 +109,7 @@ export default function RoomList() {
   return (
     <div className="container room-list">
       <div className="room-list__tim-kiem">
-        {/* key đổi theo mã vị trí để thanh tìm kiếm hiện đúng địa điểm đang xem */}
+        {/* key đổi theo maViTri để SearchBar khởi tạo lại, hiện đúng địa điểm đang xem */}
         <SearchBar key={maViTri} maViTriBanDau={Number(maViTri)} />
       </div>
 

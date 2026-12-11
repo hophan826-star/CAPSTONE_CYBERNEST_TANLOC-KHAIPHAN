@@ -38,7 +38,7 @@ const PHONG_MAU = [
   { id: 3, tenPhong: "Phòng C", khach: 6, giaTien: 250, phongNgu: 3, giuong: 3, phongTam: 2, wifi: false, hoBoi: true },
 ];
 
-// Phòng đã có người ở từ 10/12 đến 13/12 (trả phòng sáng 13/12)
+// phòng có người ở từ 10/12 đến 13/12 (trả phòng sáng 13/12)
 const DON_MAU = [{ id: 1, maPhong: 1, ngayDen: "2026-12-10T00:00:00", ngayDi: "2026-12-13T00:00:00" }];
 
 describe("doiChuNhaTrongMoTa", () => {
@@ -173,7 +173,7 @@ describe("kiemTraTrungLich", () => {
 });
 
 describe("khoaNgayDatPhong", () => {
-  // Tính theo hôm nay để test chạy ngày nào cũng đúng: phòng có khách ở từ ngày +5 tới sáng ngày +8
+  // tính theo hôm nay để test đúng mọi ngày: khách ở từ ngày +5 tới sáng ngày +8
   const homNay = dayjs().startOf("day");
   const sauNgay = (soNgay) => homNay.add(soNgay, "day");
   const donSapToi = [{ id: 2, maPhong: 1, ngayDen: sauNgay(5).format(), ngayDi: sauNgay(8).format() }];

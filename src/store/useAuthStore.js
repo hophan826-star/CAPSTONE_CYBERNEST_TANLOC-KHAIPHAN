@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
-// userLogin có dạng { user, token } giống kết quả API đăng nhập.
-// Lưu thêm vào localStorage để F5 trang không bị mất đăng nhập.
+// userLogin = { user, token } như kết quả API đăng nhập
+// lưu thêm vào localStorage để F5 không mất đăng nhập
 export const useAuthStore = create((set, get) => ({
   userLogin: JSON.parse(localStorage.getItem("userLogin")),
 

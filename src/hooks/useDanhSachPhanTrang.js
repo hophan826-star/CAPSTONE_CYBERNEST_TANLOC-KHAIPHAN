@@ -3,7 +3,7 @@ import { App } from "antd";
 import { SO_DONG_MOI_TRANG } from "../utils/constants";
 import { layThongBaoLoi } from "../utils/helpers";
 
-// Dùng cho các bảng quản trị lấy dữ liệu từ API phân trang và tìm kiếm theo từ khóa
+// bảng admin lấy data phân trang + tìm theo từ khóa từ API
 export function useDanhSachPhanTrang(layPhanTrang) {
   const { message } = App.useApp();
   const [danhSach, setDanhSach] = useState([]);
@@ -29,6 +29,7 @@ export function useDanhSachPhanTrang(layPhanTrang) {
   }, [taiLai]);
 
   const timKiem = (giaTri) => {
+    // đổi từ khóa thì về trang 1
     setTuKhoa(giaTri.trim());
     setTrang(1);
   };

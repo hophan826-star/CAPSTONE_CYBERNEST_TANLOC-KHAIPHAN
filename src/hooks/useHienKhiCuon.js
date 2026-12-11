@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
-// Ngưỡng bật hiệu ứng: phần tử lộ ra từ 15% trở lên thì chạy. Ngưỡng 0 dùng để biết nó đã ra hẳn khỏi màn hình
+// lộ >= 15% thì bật hiệu ứng; ngưỡng 0 để biết phần tử đã ra hẳn khỏi màn hình
 const NGUONG_HIEN = 0.15;
 
-// Gắn ref vào phần tử cần hiệu ứng. daHien là true khi phần tử đang ở trong màn hình, lúc đó thêm class da-hien
-// để CSS chạy hiệu ứng. Phần tử ra hẳn khỏi màn hình thì tắt đi, nên cuộn lại tới sẽ chạy hiệu ứng lần nữa
+// daHien = true khi phần tử đang trong màn hình (thêm class da-hien cho CSS chạy hiệu ứng)
+// ra hẳn khỏi màn hình thì tắt, nên cuộn lại tới sẽ chạy hiệu ứng lần nữa
 export function useHienKhiCuon() {
   const ref = useRef(null);
   const [daHien, setDaHien] = useState(false);
 
   useEffect(() => {
+    // giảm chuyển động hoặc không có IntersectionObserver → hiện luôn, không chạy hiệu ứng
     const giamChuyenDong = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (giamChuyenDong || !("IntersectionObserver" in window)) {
       setDaHien(true);
@@ -18,6 +19,7 @@ export function useHienKhiCuon() {
 
     const quanSat = new IntersectionObserver(
       ([muc]) => {
+        // lộ ít hơn 15% mà chưa ra hẳn thì giữ nguyên trạng thái, tránh chớp
         if (muc.intersectionRatio >= NGUONG_HIEN) {
           setDaHien(true);
         } else if (!muc.isIntersecting) {

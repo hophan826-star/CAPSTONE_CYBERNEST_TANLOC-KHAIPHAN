@@ -3,7 +3,6 @@ import { App } from "antd";
 import { layDanhSachViTri } from "../services/viTriService";
 import { layThongBaoLoi } from "../utils/helpers";
 
-// Tải toàn bộ vị trí từ API, dùng cho ô tìm địa điểm ở trang chủ và bảng quản lý phòng
 export function useDanhSachViTri() {
   const { message } = App.useApp();
   const [danhSachViTri, setDanhSachViTri] = useState([]);

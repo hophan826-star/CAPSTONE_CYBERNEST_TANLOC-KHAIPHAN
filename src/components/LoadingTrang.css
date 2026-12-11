@@ -1,4 +1,4 @@
-/* Màn hình chờ phủ kín trang, hiện 1.2s rồi mờ dần trong 0.2s cuối */
+/* loading phủ kín trang, hiện 1.2s rồi mờ dần trong 0.2s cuối */
 .loading-trang {
   position: fixed;
   inset: 0;
@@ -18,7 +18,7 @@
   height: 180px;
 }
 
-/* Mỗi chấm đặt ở tâm, đẩy lên 80px rồi xoay theo vị trí (30 độ một chấm) để nằm trên vòng */
+/* mỗi chấm đặt ở tâm, đẩy lên 80px rồi xoay theo vị trí (30 độ/chấm) để nằm trên vòng */
 .loading-trang__cham {
   position: absolute;
   top: 50%;
@@ -30,7 +30,7 @@
   background: var(--mau-chinh);
   rotate: calc(var(--vi-tri) * 30deg);
   transform: translateY(-80px);
-  /* Chấm sau trễ hơn chấm trước 0.1s nên chỗ sáng chạy vòng theo chiều kim đồng hồ */
+  /* chấm sau trễ hơn chấm trước 0.1s nên chỗ sáng chạy vòng theo chiều kim đồng hồ */
   animation: cham-mo-dan 1.2s linear infinite;
   animation-delay: calc(var(--vi-tri) * 0.1s - 1.2s);
 }
@@ -66,7 +66,7 @@
   color: var(--mau-chu);
 }
 
-/* Chấm nhỏ dần và mờ dần; giữ translateY để chấm không rời khỏi vòng */
+/* chấm nhỏ và mờ dần; giữ translateY để chấm không rời vòng */
 @keyframes cham-mo-dan {
   from {
     opacity: 1;

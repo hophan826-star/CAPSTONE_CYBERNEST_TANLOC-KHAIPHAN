@@ -6,6 +6,7 @@ import { dangKy } from "../services/authService";
 import { QUY_TAC_MAT_KHAU } from "../utils/constants";
 import { layThongBaoLoi } from "../utils/helpers";
 
+// ô trống để rule required lo; dependencies=[password] ở ô nhập lại giúp sửa password thì kiểm lại ngay
 const kiemTraNhapLaiMatKhau = ({ getFieldValue }) => ({
   validator: (_, giaTri) => {
     if (!giaTri || giaTri === getFieldValue("password")) {

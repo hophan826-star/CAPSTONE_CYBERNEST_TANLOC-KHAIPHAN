@@ -43,7 +43,7 @@ export default function TruongNguoiDung() {
       ))}
 
       <Col xs={24} sm={12}>
-        {/* Form giữ ngày sinh dạng chuỗi "DD/MM/YYYY" giống API, chỉ đổi sang dayjs khi đưa vào lịch */}
+        {/* form giữ ngày sinh dạng chuỗi DD/MM/YYYY như API, chỉ đổi sang dayjs khi đưa vào lịch */}
         <Form.Item
           label="Ngày sinh"
           name="birthday"

@@ -30,8 +30,8 @@ function TruongBinhLuan() {
   );
 }
 
-// API lấy bình luận theo phòng không có mã người viết,
-// nên lấy thêm toàn bộ bình luận để biết bình luận nào của người đang đăng nhập
+// API bình luận theo phòng không có mã người viết → lấy thêm toàn bộ bình luận
+// để biết cái nào của người đang đăng nhập
 function useBinhLuanCuaToi(maPhong, danhSachBinhLuan) {
   const userLogin = useAuthStore((state) => state.userLogin);
   const [binhLuanCuaToi, setBinhLuanCuaToi] = useState([]);
@@ -43,7 +43,7 @@ function useBinhLuanCuaToi(maPhong, danhSachBinhLuan) {
         setBinhLuanCuaToi([]);
         return;
       }
-      // Không lấy được thì chỉ ẩn nút sửa/xóa, vẫn xem bình luận bình thường
+      // lỗi thì chỉ ẩn nút sửa/xóa, vẫn xem bình luận bình thường
       const tatCa = await layTatCaBinhLuan().catch(() => []);
       if (conHieuLuc) {
         setBinhLuanCuaToi(
@@ -78,8 +78,8 @@ function useSuaXoaBinhLuan(onThayDoi) {
   return { bieuMau, luuSua, xoa };
 }
 
-// banGoc là bình luận gốc trên API khi bình luận này của người đang đăng nhập, ngược lại là undefined.
-// API chỉ cho tài khoản ADMIN xóa bình luận, nên người dùng thường chỉ thấy nút Sửa
+// banGoc = bình luận gốc trên API nếu là của người đang đăng nhập, không thì undefined
+// API chỉ cho ADMIN xóa bình luận nên user thường chỉ thấy nút Sửa
 function MotBinhLuan({ binhLuan, banGoc, choXoa, onSua, onXoa }) {
   return (
     <li className="hien-dan">

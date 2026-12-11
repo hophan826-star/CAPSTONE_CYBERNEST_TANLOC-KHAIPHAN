@@ -1,5 +1,5 @@
-/* Nền, viền và bóng của header nằm ở ::before để thu nhỏ thanh khi cuộn mà không làm chiều cao
-   header trong luồng trang thay đổi (nếu đổi thì nội dung bên dưới bị giật lên) */
+/* nền, viền, bóng nằm ở ::before để thu nhỏ thanh khi cuộn mà không đổi chiều cao
+   header trong luồng trang (đổi thì nội dung bên dưới bị giật lên) */
 .header {
   --chieu-cao-header: 72px;
   --chieu-cao-thu-nho: 60px;
@@ -34,7 +34,7 @@
   box-shadow: var(--do-bong-nhe);
 }
 
-/* Trang chủ: kéo phần dưới lên đúng bằng chiều cao header để header đè lên ảnh */
+/* trang chủ: kéo phần dưới lên đúng bằng chiều cao header để header đè lên ảnh */
 .header--trang-chu {
   margin-bottom: calc(-1 * var(--chieu-cao-header));
 }
@@ -136,7 +136,7 @@
     border-color 0.2s;
 }
 
-/* antd tự thêm lớp ant-dropdown-open khi menu đang mở, nên nút giữ màu xanh trong lúc mở menu */
+/* antd tự thêm ant-dropdown-open khi menu mở, nên nút giữ màu xanh lúc đó */
 .header__account:hover,
 .header__account.ant-dropdown-open {
   border-color: var(--mau-chinh);

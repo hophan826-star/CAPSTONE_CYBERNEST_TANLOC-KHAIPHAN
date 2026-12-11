@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
+// easeOutCubic: nhanh lúc đầu, chậm dần về cuối
 const lamMuotCuoi = (tienDo) => 1 - (1 - tienDo) ** 3;
 
-// Trả về số đang hiển thị. Khi giaTriDich đổi, số chạy dần từ giá trị cũ sang giá trị mới trong thoiGian (ms)
+// số chạy dần từ giá trị cũ sang mới trong thoiGian (ms)
 export function useSoChay(giaTriDich, thoiGian = 500) {
   const [giaTriHienThi, setGiaTriHienThi] = useState(giaTriDich);
-  // Giá trị đang hiện, lưu bằng ref để lần đổi tiếp theo chạy tiếp từ đúng chỗ đó dù lần trước chưa chạy xong
+  // ref để lần đổi sau chạy tiếp từ đúng giá trị đang hiện, dù lần trước chưa chạy xong
   const giaTriDangHien = useRef(giaTriDich);
 
   useEffect(() => {

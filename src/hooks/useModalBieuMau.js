@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Form } from "antd";
 
-// Quản lý cửa sổ thêm/sửa: biết đang mở hay đóng, và đang sửa bản ghi nào (null là đang thêm mới)
+// banGhiDangSua = null nghĩa là đang thêm mới
 export function useModalBieuMau() {
   const [form] = Form.useForm();
   const [dangMo, setDangMo] = useState(false);
@@ -13,7 +13,7 @@ export function useModalBieuMau() {
     setDangMo(true);
   };
 
-  // giaTriForm dùng khi dữ liệu trên form khác dữ liệu gốc, ví dụ ngày phải đổi sang dayjs
+  // giaTriForm dùng khi dữ liệu form khác bản gốc (vd ngày phải đổi sang dayjs)
   const moSua = (banGhi, giaTriForm = banGhi) => {
     setBanGhiDangSua(banGhi);
     form.setFieldsValue(giaTriForm);

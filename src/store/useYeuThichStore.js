@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
 export const useYeuThichStore = create((set, get) => ({
+  // chỉ lưu mã phòng vào localStorage, không gọi API
   danhSachYeuThich: JSON.parse(localStorage.getItem("danhSachYeuThich")) || [],
 
   doiYeuThich: (maPhong) => {

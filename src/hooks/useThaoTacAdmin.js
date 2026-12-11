@@ -1,7 +1,7 @@
 import { App } from "antd";
 import { layThongBaoLoi } from "../utils/helpers";
 
-// Gọi API thêm/sửa/xóa, báo kết quả rồi tải lại bảng. Trả về true nếu thành công
+// gọi API → báo kết quả → tải lại bảng; trả true nếu thành công
 export function useThaoTacAdmin(taiLai) {
   const { message } = App.useApp();
 
@@ -18,7 +18,7 @@ export function useThaoTacAdmin(taiLai) {
   };
 }
 
-// Lưu form thêm/sửa: đang sửa bản ghi nào thì gọi API cập nhật, không thì gọi API thêm mới
+// đang sửa bản ghi nào thì gọi cập nhật, không thì thêm mới
 export async function luuBanGhi(bieuMau, thucHien, { them, capNhat, tenDoiTuong }, giaTri) {
   const banGhi = bieuMau.banGhiDangSua;
   const thanhCong = banGhi

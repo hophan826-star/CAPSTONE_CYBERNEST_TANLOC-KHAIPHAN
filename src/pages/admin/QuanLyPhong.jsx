@@ -13,7 +13,7 @@ import { doiHinhMacDinh } from "../../utils/helpers";
 
 const PHONG_MOI = { giaTien: 1, khach: 1, phongNgu: 1, giuong: 1, phongTam: 1 };
 
-// Bảng phòng chỉ có mã vị trí, nên tải danh sách vị trí để hiện tên và làm ô chọn trong form
+// bảng phòng chỉ có mã vị trí → tải vị trí để hiện tên và làm ô chọn trong form
 function useTenVaLuaChonViTri() {
   const danhSachViTri = useDanhSachViTri();
 

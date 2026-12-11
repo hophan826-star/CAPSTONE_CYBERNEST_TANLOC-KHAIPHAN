@@ -1,4 +1,4 @@
-/* Bảng màu xanh rêu. Đổi màu chủ đạo thì sửa ở đây và MAU_CHINH trong main.jsx (cho antd) */
+/* bảng màu xanh rêu; đổi màu chủ đạo thì sửa ở đây và MAU_CHINH trong main.jsx (cho antd) */
 :root {
   --mau-chinh: #1e493b;
   --mau-nhan: #e4f2cd;
@@ -51,8 +51,8 @@ img {
   width: 100%;
 }
 
-/* Menu tài khoản: rê chuột vào thì hiện màu chủ đạo của trang, chữ trắng.
-   Thêm tên lớp menu-tai-khoan để selector mạnh hơn style mặc định của antd */
+/* menu tài khoản: rê chuột hiện màu chủ đạo, chữ trắng
+   thêm class menu-tai-khoan để selector mạnh hơn style mặc định của antd */
 .menu-tai-khoan.ant-dropdown .ant-dropdown-menu {
   min-width: 180px;
   padding: 6px;
@@ -72,8 +72,8 @@ img {
   color: #ffffff;
 }
 
-/* Nút 3D dùng chung: có cạnh dày ở dưới, bấm xuống thì lún 5px rồi thả ra thì nảy lên.
-   Kích thước, bo góc và cỡ chữ do từng nút tự đặt */
+/* nút 3D dùng chung: cạnh dày ở dưới, bấm lún 5px, thả ra thì nảy lên
+   kích thước, bo góc, cỡ chữ do từng nút tự đặt */
 .nut-3d {
   display: inline-flex;
   align-items: center;
@@ -92,7 +92,7 @@ img {
     0 2px 0 #0b2219,
     0 3px 4px rgba(0, 0, 0, 0.35);
   cursor: pointer;
-  /* cubic-bezier có số 3.2 làm nút bật vượt lên quá vị trí cũ rồi mới dừng, nhìn như nảy */
+  /* cubic-bezier có số 3.2 làm nút vọt quá vị trí cũ rồi mới dừng → nhìn như nảy */
   transition:
     transform 0.4s cubic-bezier(0.2, 3.2, 0.4, 1),
     box-shadow 0.4s;
@@ -146,7 +146,7 @@ img {
   }
 }
 
-/* Hiệu ứng khi cuộn tới: phần tử ẩn sẵn, hook useHienKhiCuon thêm class da-hien lúc nó vào màn hình */
+/* hiệu ứng khi cuộn tới: ẩn sẵn, hook useHienKhiCuon thêm class da-hien lúc vào màn hình */
 .cho-cuon {
   opacity: 0;
 }
@@ -155,8 +155,8 @@ img {
   animation: hien-dan 0.6s ease var(--tre, 0s) both;
 }
 
-/* Bật lên có độ nảy: thẻ nhô lên và phóng nhẹ, vượt quá chỗ đứng một chút rồi nảy về nhờ đường cong
-   cubic-bezier có giá trị lớn hơn 1 */
+/* bật lên có nảy: thẻ nhô lên, phóng nhẹ, vượt chỗ đứng một chút rồi nảy về
+   nhờ cubic-bezier có giá trị > 1 */
 .bat-len {
   opacity: 0;
 }
@@ -176,7 +176,7 @@ img {
   }
 }
 
-/* Trượt xen kẽ: thẻ trượt vào từ trái hoặc phải tùy --tu-x do component đặt (âm là từ trái, dương là từ phải) */
+/* trượt xen kẽ: vào từ trái hoặc phải theo --tu-x do component đặt (âm = từ trái, dương = từ phải) */
 .truot-xen-ke {
   opacity: 0;
 }
@@ -196,7 +196,7 @@ img {
   }
 }
 
-/* Màn hình chờ đang che trang thì tạm dừng các hiệu ứng cuộn tới, để chúng chạy lúc người dùng đã nhìn thấy trang */
+/* loading đang che trang thì tạm dừng hiệu ứng cuộn tới, để chạy lúc người dùng đã thấy trang */
 .dang-loading :is(.cho-cuon, .truot-xen-ke, .bat-len).da-hien {
   animation-play-state: paused;
 }

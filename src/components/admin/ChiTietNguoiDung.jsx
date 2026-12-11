@@ -22,7 +22,7 @@ const taoDanhSachThongTin = (nguoiDung) => [
   { key: "role", label: "Vai trò", children: nguoiDung.role },
 ];
 
-// Bỏ qua kết quả về trễ khi đã đóng cửa sổ hoặc chuyển sang người khác
+// bỏ kết quả về trễ khi đã đóng cửa sổ hoặc đổi sang người khác
 function useChiTietNguoiDung(maNguoiDung) {
   const { message } = App.useApp();
   const [nguoiDung, setNguoiDung] = useState(null);

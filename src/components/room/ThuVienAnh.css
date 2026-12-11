@@ -41,8 +41,8 @@
   cursor: zoom-in;
 }
 
-/* Lớp ảnh phóng to khi rê chuột. background: inherit lấy lại đúng phần ảnh ghép mà ô đang hiện (đặt qua style trong JSX),
-   còn ô cha có overflow: hidden nên phần phóng ra ngoài bị cắt, ảnh không tràn sang ô bên cạnh */
+/* lớp ảnh phóng to khi rê chuột; background: inherit lấy đúng phần ảnh ghép ô đang hiện (đặt qua style trong JSX)
+   ô cha có overflow: hidden nên phần phóng ra bị cắt, ảnh không tràn sang ô bên cạnh */
 .thu-vien__o::before {
   content: "";
   position: absolute;
@@ -51,7 +51,7 @@
   transition: transform 0.5s ease;
 }
 
-/* Chỉ áp dụng cho thiết bị có chuột, tránh ảnh bị kẹt ở trạng thái phóng sau khi chạm trên điện thoại */
+/* chỉ áp dụng cho thiết bị có chuột, tránh ảnh kẹt ở trạng thái phóng sau khi chạm trên điện thoại */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .thu-vien__o:hover::before {
     transform: scale(1.08);

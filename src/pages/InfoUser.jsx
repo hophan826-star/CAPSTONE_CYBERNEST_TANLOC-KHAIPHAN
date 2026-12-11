@@ -8,19 +8,19 @@ import { layNguoiDungTheoId } from "../services/nguoiDungService";
 import { layThongBaoLoi } from "../utils/helpers";
 import "./InfoUser.css";
 
-// Thông tin lưu lúc đăng nhập có thể đã cũ, nên mỗi lần mở trang lấy lại hồ sơ mới nhất từ API
+// hồ sơ lưu lúc đăng nhập có thể cũ → mỗi lần mở trang lấy lại từ API
 function useLamMoiHoSo(maNguoiDung) {
   const { message } = App.useApp();
   const capNhatUser = useAuthStore((state) => state.capNhatUser);
 
   useEffect(() => {
-    // Bỏ qua kết quả về trễ khi đã rời trang, ví dụ vừa đăng xuất
+    // bỏ kết quả về trễ khi đã rời trang (vd vừa đăng xuất)
     let conHieuLuc = true;
     const taiHoSo = async () => {
       try {
         const ketQua = await layNguoiDungTheoId(maNguoiDung);
         if (conHieuLuc && ketQua) {
-          // Không lưu mật khẩu vào trình duyệt
+          // không lưu password vào localStorage
           const hoSo = { ...ketQua };
           delete hoSo.password;
           capNhatUser(hoSo);

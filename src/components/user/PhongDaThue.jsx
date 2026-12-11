@@ -14,14 +14,15 @@ function usePhongDaThue(maNguoiDung) {
 
   const taiPhongDaThue = useCallback(async () => {
     try {
-      // Hai API không phụ thuộc nhau nên gọi cùng lúc cho nhanh
+      // 2 API độc lập nên gọi song song cho nhanh
       const [danhSachDon, tatCaPhong] = await Promise.all([layDatPhongTheoNguoiDung(maNguoiDung), layDanhSachPhong()]);
 
-      // Đơn đặt phòng chỉ có mã phòng, nên tìm thêm thông tin phòng để hiện hình và tên
+      // đơn chỉ có maPhong → ghép thêm thông tin phòng để hiện hình và tên
       const ketQua = danhSachDon.map((don) => ({
         ...don,
         phong: tatCaPhong.find((phong) => phong.id === don.maPhong),
       }));
+      // bỏ đơn của phòng không còn trên API, reverse để đơn mới lên đầu
       setDanhSachThue(ketQua.filter((don) => don.phong).reverse());
     } catch (error) {
       message.error(layThongBaoLoi(error));
@@ -46,7 +47,7 @@ function usePhongDaThue(maNguoiDung) {
   return { danhSachThue, dangTai, huyDon };
 }
 
-// Đơn sắp tới còn hủy được; đơn đang ở và đơn đã qua chỉ để xem lại
+// chỉ đơn sắp tới mới hủy được; đang ở và đã qua chỉ để xem lại
 const layNhanDon = (don) => {
   if (laDonSapToi(don)) {
     return { mau: "green", chu: "Sắp tới" };

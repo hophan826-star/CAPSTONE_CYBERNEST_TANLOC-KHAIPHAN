@@ -21,7 +21,6 @@ const NHOM_LIEN_KET = [
   },
 ];
 
-// Các mục đã có trang riêng thì dẫn tới trang đó, còn lại chỉ hiển thị chữ
 const DUONG_DAN_LIEN_KET = {
   "Trung tâm trợ giúp": "/hoi-dap",
 };

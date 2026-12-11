@@ -11,7 +11,7 @@ import App from "./App";
 
 dayjs.locale("vi");
 
-// Màu chủ đạo phải trùng với --mau-chinh trong index.css
+// phải trùng --mau-chinh trong index.css
 const MAU_CHINH = "#1e493b";
 
 const THEME = {

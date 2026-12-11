@@ -29,7 +29,7 @@ const DIEM_NOI_BAT = [
   },
 ];
 
-// Mỗi tiện nghi một icon, key trùng với DANH_SACH_TIEN_NGHI trong constants.js
+// key trùng DANH_SACH_TIEN_NGHI trong constants.js
 const ICON_TIEN_NGHI = {
   wifi: <FaWifi />,
   bep: <FaUtensils />,

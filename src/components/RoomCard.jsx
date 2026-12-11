@@ -28,7 +28,7 @@ export default function RoomCard({ phong, diaDiem, children }) {
         </div>
       </Link>
 
-      {/* Nút tim nằm ngoài Link để bấm tim không bị chuyển sang trang chi tiết */}
+      {/* nút tim nằm ngoài Link để bấm tim không chuyển sang trang chi tiết */}
       <div className="room-card__yeu-thich">
         <NutYeuThich maPhong={phong.id} />
       </div>

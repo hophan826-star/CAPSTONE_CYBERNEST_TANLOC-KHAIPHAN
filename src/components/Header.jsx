@@ -9,7 +9,7 @@ import NutKhach from "./NutKhach";
 import { useAuthStore } from "../store/useAuthStore";
 import "./Header.css";
 
-// Các mục có dấu # sẽ cuộn tới phần tương ứng trên trang chủ (xem UserLayout)
+// mục có # thì UserLayout cuộn tới đúng phần trên trang chủ
 const MENU = [
   { ten: "Trang chủ", duongDan: "/" },
   { ten: "Tìm phòng", duongDan: "/#tim-phong" },
@@ -30,8 +30,7 @@ function useDaCuon() {
   return daCuon;
 }
 
-// Thanh xanh mỏng dưới header, dài ra theo phần trang đã cuộn. Chỉnh style trực tiếp qua ref
-// để mỗi lần cuộn không phải render lại cả header
+// chỉnh style qua ref (không dùng state) để mỗi lần cuộn không render lại cả header
 function ThanhTienDoCuon() {
   const ref = useRef(null);
 
@@ -54,7 +53,7 @@ function ThanhTienDoCuon() {
   return <div ref={ref} className="header__tien-do" />;
 }
 
-// Ở trang chủ header nằm đè lên ảnh và trong suốt, cuộn xuống thì có nền sáng. Mọi trang đều thu nhỏ khi cuộn xuống
+// trang chủ: header đè lên ảnh, trong suốt tới khi cuộn; trang nào cũng thu nhỏ khi cuộn
 const tinhTenLop = (laTrangChu, daCuon) => {
   let tenLop = "header";
   if (laTrangChu) {

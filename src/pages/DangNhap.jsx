@@ -19,6 +19,7 @@ function useDangNhap() {
       luuDangNhap(userLogin);
       message.success(`Xin chào ${userLogin.user.name}!`);
 
+      // ADMIN vào /admin; user quay lại trang đang xem trước khi bị chuyển sang đăng nhập (trangTruoc)
       if (userLogin.user.role === "ADMIN") {
         navigate("/admin");
       } else {
